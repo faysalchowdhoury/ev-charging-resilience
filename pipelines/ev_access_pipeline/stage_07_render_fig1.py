@@ -86,7 +86,8 @@ BOXES = [
     Box("funnel", "reported", 1, "core", "02", [
         ("Eligibility funnel", []),
         ("{} to {} stations", [_b("02_funnel_and_qc", "total"), _b("02_funnel_and_qc", "final")]),
-        ("{} excluded, conserved", [_b("02_funnel_and_qc", "excluded")])]),
+        ("{} removed", [_b("02_funnel_and_qc", "excluded")]),
+        ("{} unaccounted", [_b("02_funnel_and_qc", "unaccounted")])]),
     Box("obs", "reported", 1, "two", "03", [
         ("Registry observability", []), ("{} DC fast records", [_b("03_observability", "dc_fast_records")]),
         ("stale {} to {}", [_b("03_observability", "stale_largest_network", "pct1"), _b("03_observability", "stale_non_networked", "pct1")])]),
@@ -182,11 +183,10 @@ def draw(spec: list[dict], edges: list[dict], out_stem: Path) -> list[Path]:
     for b in spec:
         patch(b["x"], b["y"], b["w"], b["h"], b["cls"])
         n = len(b["text"])
-        ys = [b["y"] + b["h"] / 2 + 1.0 + (n - 1) * 1.45 - 2.9 * i for i in range(n)]
+        ys = [b["y"] + b["h"] / 2 + 0.6 + (n - 1) * 0.5 * (2.9 if n < 4 else 2.55) - (2.9 if n < 4 else 2.55) * i for i in range(n)]
         for i, (line, yy) in enumerate(zip(b["text"], ys, strict=True)):
             ax.text(b["x"] + b["w"] / 2, yy, line, ha="center", va="center", fontsize=7.4, color=TEXT,
                     fontweight="bold" if i == 0 else "normal", zorder=3)
-        ax.text(b["x"] + 0.9, b["y"] + 0.8, b["stage"], ha="left", va="bottom", fontsize=5.8, color=SLATE, zorder=3)
     for e in edges:
         pts = e["points"]
         ls = "--" if e["dashed"] else "-"

@@ -54,6 +54,7 @@ def test_no_box_carries_an_unbound_number(built):
 def test_funnel_conserves_records(built):
     m = built[0]["02_funnel_and_qc"]["counts"]
     assert m["total"] - m["excluded"] == m["final"]
+    assert m["unaccounted"] == 0
 
 
 def test_legend_swatches_match_rendered_style_classes(built):

@@ -29,7 +29,7 @@ def run(root: Path = ROOT) -> StageManifest:
         raise AssertionError("record conservation failed for the dc_any funnel")
     return StageManifest(
         stage=STAGE, title="Eligibility funnel", evidence_class="reported",
-        counts={"total": total, "final": final, "excluded": int(g["n_removed_at_step"].sum()), "n_steps": int(len(g) - 1)},
+        counts={"total": total, "final": final, "excluded": int(g["n_removed_at_step"].sum()), "unaccounted": total - final - int(g["n_removed_at_step"].sum()), "n_steps": int(len(g) - 1)},
         inputs=[input_record(path)],
         checks={f"conserved_{k}": v for k, v in out.items()} | {"conserved_all": all_ok},
     )

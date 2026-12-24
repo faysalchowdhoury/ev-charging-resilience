@@ -57,7 +57,7 @@ Stations come from one download of the AFDC electric station file for the United
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{fig1_pipeline.pdf}
-\caption{Study pipeline stages 01 to 06 with evidence classes. Registry and census inputs pass an eligibility funnel into access, road validation, an OSM cross-check and simulated removals; the dashed branch is absent.}
+\caption{Study pipeline with evidence classes. Registry and census inputs pass an eligibility funnel into access, road validation, an OSM cross-check and simulated removals; the dashed branch is absent.}
 \label{fig:arch}
 \end{figure}
 \FloatBarrier
@@ -205,7 +205,7 @@ Localized removals give a different picture, which Table~\ref{tab:events} summar
 
 The localized-removal results are sensitive to where event centers fall, most of all in the upper tail at 5~km. A second draw of 300 centers leaves the median stable, at zero for 5 and 10~km and 4.8\% at 25~km. The 90th percentile at 5~km is 13.1\% in the main draw and 37.9\% in the second. Resampling 100 of the 300 events gives a 5th to 95th percentile range for it of 1.8\% to 52.8\%. Events centered in dense tracts have a 90th percentile of 0.9\% at 5~km. For intermediate and sparse centers it is 70.6\% and 51.1\%, from only 67 and 31 events. We therefore treat the 5~km upper tail as exploratory, not as a stable estimate. It brackets the outcomes possible under the stated design, and it gives neither the probability nor the expected severity of real outages.
 
-A second consequence of localized removal is the added distance to the nearest remaining station. At 25~km the median event adds 5.0~km on average, and at the 90th percentile 18.9~km. The largest value, 139.2~km, is identical at all three radii. Pooled redundancy bins from these events are not monotone. The 25~km bin for tracts with 10 to 19 stations was dominated by a few events, which is why the event is the unit of analysis. Figure~\ref{fig:sim} combines both simulations. Panel a benchmarks random removal against the analytic expectation, and panel b gives the spread of localized events. In panel a the shares track the expectation at every redundancy level, which confirms the simulation code. Panel b shows a wide, strongly skewed spread across events, with a small number of events removing all reach for the nearby population while most remove none.
+A second consequence of localized removal is the added distance to the nearest remaining station. At 25~km the median event adds 5.0~km on average, and at the 90th percentile 18.9~km. The largest value, 139.2~km, is identical at all three radii. Pooled redundancy bins from these events are not monotone. The 25~km bin for tracts with 10 to 19 stations was dominated by a few events, which is why the event is the unit of analysis. Figure~\ref{fig:sim} combines both simulations. Panel a benchmarks random removal against the analytic expectation, and panel b gives the spread of localized events. In panel a the shares track the expectation at every redundancy level, which confirms the simulation code. Panel b shows substantial variation across events, although the upper-tail estimates, particularly at 5~km, are sensitive to event-center selection.
 
 \begin{figure}[htbp]
 \centering

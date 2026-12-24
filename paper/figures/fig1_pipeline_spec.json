@@ -89,7 +89,8 @@
       "text": [
         "Eligibility funnel",
         "92,482 to 16,104 stations",
-        "76,378 excluded, conserved"
+        "76,378 removed",
+        "0 unaccounted"
       ],
       "bindings": [
         {
@@ -112,6 +113,13 @@
           "fmt": "int",
           "value": 76378,
           "text": "76,378"
+        },
+        {
+          "stage": "02_funnel_and_qc",
+          "key": "unaccounted",
+          "fmt": "int",
+          "value": 0,
+          "text": "0"
         }
       ],
       "x": 20.625,
