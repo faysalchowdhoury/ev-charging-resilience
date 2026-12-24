@@ -9,7 +9,7 @@
 |---|---|---|
 | 1 | AFDC current file obtained, schema verified, manifest written | **MET** (snapshot 2026-12-23) |
 | 2 | A source with timestamped port-status or attempt outcomes and a defensible denominator | **NOT MET** (none found among inspected sources) |
-| 3 | Origin–destination or origin data with documented basis | **PARTLY MET** (Census 2020 tract centers; straight-line proxy; no road times) |
+| 3 | Origin–destination or origin data with documented basis | **PARTLY MET** (Census 2020 tract centers; straight-line proxy; road times only for a 1,500-draw OSRM validation sample at free flow, added 2026-12-24) |
 | 4 | AFDC history coverage verified for any pre-snapshot claim | **NOT MET** (dictionary only) |
 | 5 | Literature novelty matrix from a real search | **PARTLY MET** (search done; entries are snippet-level and unread; novelty not established) |
 | 6 | Licence/terms read for each used source | **PARTLY MET** (AFDC via NLR terms read; Census static files have no licence text found; see licence_review.md) |

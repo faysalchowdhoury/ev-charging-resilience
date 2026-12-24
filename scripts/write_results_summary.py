@@ -27,6 +27,9 @@ def main() -> int:
          "Data: AFDC electric-station snapshot (reported inventory, retrieved 2026-12-23) and Census 2020 tract "
          "population centers. Accessibility is **distance-based potential accessibility** (straight-line, inventory "
          "only: no road network, congestion, or operational status). Counterfactual results are **simulated**.", "",
+         "Scope: this file summarizes the straight-line national analysis, observability and the first simulations. "
+         "The road validation, OSM cross-check, simulation sensitivity and Figure 1 manifests are in `paper/tables` and "
+         "`reports/pipeline`; the manuscript tables are the reference for those.", "",
          "## 1. National distance-based potential accessibility (descriptive; no interval)", "",
          "The 50 states and DC are the complete study area, so the national figures are population-weighted "
          "descriptive statistics, not sample estimates.", "",
