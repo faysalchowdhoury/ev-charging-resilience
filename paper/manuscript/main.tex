@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[table]{xcolor}
-\usepackage{graphicx,booktabs,threeparttable,tabularx,colortbl,placeins,amsmath,siunitx,authblk}
+\usepackage{graphicx,booktabs,threeparttable,tabularx,colortbl,placeins,float,amsmath,siunitx,authblk}
 \usepackage[top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{newtxtext,newtxmath}
@@ -84,8 +84,12 @@ All analysis is written in Python with pandas, NumPy and scikit-learn. Every sim
 \FloatBarrier
 \section{Results}
 \subsection{National potential access and state variation}
-Table~\ref{tab:national} shows that 83.8\% of residents (277,749,910 of 331,449,281) live within 10~km of an eligible DC fast station and 95.5\% within 25~km. Restricting to stations with a CCS connector lowers these shares to 81.9\% and 94.7\%, and restricting to NACS lowers them to 73.4\% and 89.9\%. Including Level~2 stations raises them to 89.8\% and 97.9\%, but values by jurisdiction differ much more than the national numbers suggest. At 25~km the DC fast share runs from 68.9\% in Montana to 100\% in Connecticut, with a state median of 94.7\%. Half of the jurisdictions lie between 87.4\% and 98.2\%. The lowest at 10~km is Mississippi, at 49.5\%, and Fig.~\ref{fig:map} maps the 25~km shares while Fig.~\ref{fig:ineq}b shows their spread for each station set. Connecticut, Delaware and the District of Columbia reach 100\% at 25~km. Montana, North Dakota, Arkansas, Mississippi and South Dakota are the lowest, between 68.9\% and 74.1\%, so the ranking spans more than 30 percentage points. They fall in two groups: Montana, North Dakota and South Dakota in the northern plains, and Arkansas and Mississippi along the lower Mississippi River (Supplementary Fig.~S1 ranks all jurisdictions). A between-state bootstrap of the national 25~km DC fast share gives 93.6\% to 96.9\%. We report it only as a measure of how much the national figure depends on which jurisdictions are present. It is not a confidence interval, because the jurisdictions are the whole study area.
+Table~\ref{tab:national} shows that 83.8\% of residents (277,749,910 of 331,449,281) live within 10~km of an eligible DC fast station and 95.5\% within 25~km. Restricting to stations with a CCS connector lowers these shares to 81.9\% and 94.7\%, and restricting to NACS lowers them to 73.4\% and 89.9\%. Including Level~2 stations raises them to 89.8\% and 97.9\%, but values by jurisdiction differ much more than the national numbers suggest. At 25~km the DC fast share runs from 68.9\% in Montana to 100\% in Connecticut, with a state median of 94.7\%. Half of the jurisdictions lie between 87.4\% and 98.2\%. The lowest at 10~km is Mississippi, at 49.5\%, and Fig.~\ref{fig:map} maps the 25~km shares while Fig.~\ref{fig:ineq}b shows their spread for each station set.
+
 \input{tables/tab_national}
+
+Connecticut, Delaware and the District of Columbia reach 100\% at 25~km. Montana, North Dakota, Arkansas, Mississippi and South Dakota are the lowest, between 68.9\% and 74.1\%, so the ranking spans more than 30 percentage points. They fall in two groups: Montana, North Dakota and South Dakota in the northern plains, and Arkansas and Mississippi along the lower Mississippi River (Supplementary Fig.~S1 ranks all jurisdictions). A between-state bootstrap of the national 25~km DC fast share gives 93.6\% to 96.9\%. We report it only as a measure of how much the national figure depends on which jurisdictions are present. It is not a confidence interval, because the jurisdictions are the whole study area.
+
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.92\textwidth]{fig7_state_map_dc_fast_access.pdf}
@@ -94,8 +98,12 @@ Table~\ref{tab:national} shows that 83.8\% of residents (277,749,910 of 331,449,
 \end{figure}
 
 \subsection{Density and connector gaps}
-Table~\ref{tab:density} and Fig.~\ref{fig:ineq}a show that the national share conceals a gap by density. Within 25~km of an eligible DC fast station live 99.5\% of people in dense tracts, 95.2\% in intermediate tracts and 74.5\% in sparse tracts. Sparse and dense tracts therefore differ by about 25 percentage points. At 10~km the shares are 97.6\%, 73.9\% and 27.2\%, and the population-weighted median distance to the nearest station is 2.3~km in dense tracts and 15.8~km in sparse tracts. Sparse tracts hold 40,903,781 residents, and the connector gap compounds the problem for them, since their 25~km share is only 52.0\% for NACS stations.
+Table~\ref{tab:density} and Fig.~\ref{fig:ineq}a show that the national share conceals a gap by density. Within 25~km of an eligible DC fast station live 99.5\% of people in dense tracts, 95.2\% in intermediate tracts and 74.5\% in sparse tracts. Sparse and dense tracts therefore differ by about 25 percentage points. At 10~km the shares are 97.6\%, 73.9\% and 27.2\%, and the population-weighted median distance to the nearest station is 2.3~km in dense tracts and 15.8~km in sparse tracts.
+
 \input{tables/tab_density}
+
+Sparse tracts hold 40,903,781 residents, and the connector gap compounds the problem for them, since their 25~km share is only 52.0\% for NACS stations.
+
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{fig_main2_inequality.pdf}
@@ -104,8 +112,12 @@ Table~\ref{tab:density} and Fig.~\ref{fig:ineq}a show that the national share co
 \end{figure}
 
 \subsection{Road-distance validation}
-Table~\ref{tab:road} shows that road distance exceeds straight-line distance in every density class, and Fig.~\ref{fig:road} plots the sampled pairs and the ratios by class. The median ratio of road to straight-line distance is 1.44 in dense tracts, 1.42 in intermediate tracts and 1.34 in sparse tracts. Tracts above the 1.3 factor assumed in our travel-time proxy make up 73\%, 68\% and 60\% of each class. Circuity is highest in dense tracts, where 99\% of sampled tracts also meet the 25~km criterion by either measure. Agreement is weaker elsewhere: in intermediate tracts 94\% meet it by straight line and 90\% by road, and in sparse tracts 72\% by straight line against 59\% by road. The criterion is met by straight line but not by road in 13.5\% of sparse tracts. At 10~km the shares fall from 98\% to 96\% in dense tracts, from 74\% to 56\% in intermediate tracts and from 34\% to 21\% in sparse tracts. The median driving time to the best of the three candidate stations is 5.3, 11.2 and 21.5 minutes by class. Snapping is small relative to the distances involved: the tract center lies a median 21, 52 and 180 m from the nearest road. Rescaling each tract's distance by its class median ratio lowers the national share from 83.8\% to 77.2\% within 10~km and from 95.5\% to 92.3\% within 25~km. With the 75th-percentile ratio the shares are 73.2\% and 90.4\%.
+Table~\ref{tab:road} shows that road distance exceeds straight-line distance in every density class, and Fig.~\ref{fig:road} plots the sampled pairs and the ratios by class. The median ratio of road to straight-line distance is 1.44 in dense tracts, 1.42 in intermediate tracts and 1.34 in sparse tracts. Tracts above the 1.3 factor assumed in our travel-time proxy make up 73\%, 68\% and 60\% of each class. Circuity is highest in dense tracts, where 99\% of sampled tracts also meet the 25~km criterion by either measure. Agreement is weaker elsewhere: in intermediate tracts 94\% meet it by straight line and 90\% by road, and in sparse tracts 72\% by straight line against 59\% by road. The criterion is met by straight line but not by road in 13.5\% of sparse tracts.
+
 \input{tables/tab_road}
+
+At 10~km the shares fall from 98\% to 96\% in dense tracts, from 74\% to 56\% in intermediate tracts and from 34\% to 21\% in sparse tracts. The median driving time to the best of the three candidate stations is 5.3, 11.2 and 21.5 minutes by class. Snapping is small relative to the distances involved: the tract center lies a median 21, 52 and 180 m from the nearest road. Rescaling each tract's distance by its class median ratio lowers the national share from 83.8\% to 77.2\% within 10~km and from 95.5\% to 92.3\% within 25~km. With the 75th-percentile ratio the shares are 73.2\% and 90.4\%.
+
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{fig_main4_road_validation.pdf}
@@ -114,8 +126,12 @@ Table~\ref{tab:road} shows that road distance exceeds straight-line distance in 
 \end{figure}
 
 \subsection{Registry observability}
-Table~\ref{tab:observability} gives record freshness and status by network and charger class. Freshness varies by network more than by charger class: among stations of non-networked providers, 43.0\% had not been confirmed in the year before the snapshot and the median record age was 344 days. The largest network (50,419 stations) shows 0.4\% and a median of 0 days. One other network with more than 500 stations (SWTCH) also has a median age of 344 days. The two Tesla networks have medians of 118 and 188 days and 13.0\% and 0.0\% of records older than a year. Fig.~\ref{fig:stale} ranks the networks by the share of records older than a year. The oldest records are concentrated in non-networked stations, SWTCH and the residual group of smaller networks. By class, 3.9\% of the 17,100 DC fast records and 7.1\% of the 74,864 Level~2 records were not confirmed in 365 days. The share of stations with status T was 2.9\% for DC fast; among networks it ranges from 0.0\% to 13.9\% (EV Connect). These T shares describe a single date and are not outage rates. A station in a network that reports by interface leaves the Station Locator after six months as T \citep{afdc_release}, so long outages may be missing from them. The registry contains no port-status time series that could turn these shares into availability.
+Table~\ref{tab:observability} gives record freshness and status by network and charger class. Freshness varies by network more than by charger class: among stations of non-networked providers, 43.0\% had not been confirmed in the year before the snapshot and the median record age was 344 days. The largest network (50,419 stations) shows 0.4\% and a median of 0 days. One other network with more than 500 stations (SWTCH) also has a median age of 344 days. The two Tesla networks have medians of 118 and 188 days and 13.0\% and 0.0\% of records older than a year. Fig.~\ref{fig:stale} ranks the networks by the share of records older than a year. The oldest records are concentrated in non-networked stations, SWTCH and the residual group of smaller networks.
+
 \input{tables/tab_observability}
+
+By class, 3.9\% of the 17,100 DC fast records and 7.1\% of the 74,864 Level~2 records were not confirmed in 365 days. The share of stations with status T was 2.9\% for DC fast; among networks it ranges from 0.0\% to 13.9\% (EV Connect). These T shares describe a single date and are not outage rates. A station in a network that reports by interface leaves the Station Locator after six months as T \citep{afdc_release}, so long outages may be missing from them. The registry contains no port-status time series that could turn these shares into availability.
+
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.78\textwidth]{fig3_inventory_staleness_by_operator.pdf}
@@ -170,6 +186,7 @@ Interests are pending: [TODO: author to declare any competing interests.]
 Funding is pending: [TODO: author to state sources or none.]
 
 \FloatBarrier
+\setlength{\bibsep}{1pt}
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
 \end{document}
