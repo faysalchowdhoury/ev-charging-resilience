@@ -1,0 +1,29 @@
+{
+  "checks": {
+    "uptime_gate_closed_without_telemetry": true
+  },
+  "counts": {
+    "dc_fast_records": 17100,
+    "largest_network": "ChargePoint Network",
+    "stale_largest_network": 0.0041452626985858,
+    "stale_non_networked": 0.4296355718542287,
+    "telemetry_available": false,
+    "uptime_computed": false
+  },
+  "evidence_class": "reported",
+  "inputs": [
+    {
+      "path": "paper/tables/observability_by_operator.csv",
+      "sha256": "066438c9ee47312c7b8a87aac361e28e3f1248d1a8ced7e496524b177d1abe1d"
+    },
+    {
+      "path": "paper/tables/observability_by_charging_class.csv",
+      "sha256": "a94cc2c84c722251f2b50309ae0bbed85ce71ad6d10620687da35e8e2e5b3d6a"
+    }
+  ],
+  "notes": [
+    "Record age is not station quality; no port-status time series exists in the registry."
+  ],
+  "stage": "03_observability",
+  "title": "Registry observability audit"
+}

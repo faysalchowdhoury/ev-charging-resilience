@@ -1,6 +1,5 @@
 """Extra manuscript figures built from result files only (ECDF by density proxy; per-event simulated spread)."""
 
-from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -74,47 +73,5 @@ def main() -> int:
     return 0
 
 
-def pipeline_figure() -> int:
-    from matplotlib.patches import FancyBboxPatch
-    root = repo_root()
-    fd, nd = root / "paper" / "figures", root / "paper" / "exhibit_notes"
-    apply_style()
-    fig, ax = plt.subplots(figsize=(7.2, 4.1))
-    ax.set_xlim(0, 100); ax.set_ylim(-2, 62); ax.axis("off")
-    col = {"reported": "#5E81AC", "modeled": "#88C0D0", "simulated": "#D08770", "blocked": "#BFC5CF"}
-
-    def box(x, y, w, h, text, kind, dashed=False):
-        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.4,rounding_size=1.2", fc="#FFFFFF" if dashed else col[kind],
-                                    ec=col[kind] if kind != "blocked" else "#4C566A", lw=1.2, ls="--" if dashed else "-", alpha=1.0))
-        ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=7.5, color="#2E3440" if not dashed else "#4C566A")
-
-    def arrow(x0, y0, x1, y1, dashed=False):
-        ax.annotate("", xy=(x1, y1), xytext=(x0, y0), arrowprops={"arrowstyle": "->", "color": "#4C566A", "lw": 1.0,
-                                                                  "ls": "--" if dashed else "-"})
-    box(1, 36, 20, 10, "AFDC electric\nstation snapshot\n(reported)", "reported")
-    box(59, 50, 22, 10, "Census 2020 tract centers\nand land area (reported)", "reported")
-    box(30, 36, 20, 10, "Eligibility rules:\nstate, class, status E,\npublic, coordinates", "reported")
-    box(59, 36, 22, 10, "Distance-based potential\naccessibility (modeled)", "modeled")
-    box(30, 22, 20, 8, "Registry observability\naudit (reported)", "reported")
-    box(59, 22, 22, 10, "Simulated station removal\n(counterfactual)", "simulated")
-    box(59, 8, 22, 10, "Port-status or attempt\ndata (not available)", "blocked", dashed=True)
-    box(87, 36, 12, 10, "Shares by\nstate, density,\nconnector", "modeled")
-    box(87, 22, 12, 10, "Lost reach and\nadded distance", "simulated")
-    box(87, 8, 12, 10, "Uptime and\nreliability\n(not computed)", "blocked", dashed=True)
-    arrow(21, 41, 30, 41); arrow(50, 41, 59, 41); arrow(81, 41, 87, 41)
-    arrow(70, 50, 70, 46); arrow(40, 36, 40, 30); arrow(50, 38, 59, 29); arrow(81, 27, 87, 27)
-    arrow(81, 13, 87, 13, dashed=True)
-    ax.text(0, 0, "Evidence classes:", fontsize=7.5, va="center")
-    for i, (k, lab) in enumerate((("reported", "reported"), ("modeled", "modeled"), ("simulated", "simulated"), ("blocked", "absent"))):
-        ax.add_patch(FancyBboxPatch((17 + 15 * i, -0.9), 2.2, 2.0, boxstyle="round,pad=0.1", fc=col[k], ec="#4C566A", lw=0.6))
-        ax.text(20 + 15 * i, 0.1, lab, fontsize=7.5, va="center")
-    save_figure(fig, "fig0_design_pipeline", fd, nd,
-                caption="Design of the study: registry and census inputs feed eligibility rules, potential accessibility, an observability audit and "
-                        "simulated removals. Port-status data are absent, so uptime and reliability are not computed.",
-                evidence_class="design diagram (no data)", source_files=[Path(__file__)])
-    print("rendered fig0")
-    return 0
-
-
 if __name__ == "__main__":
-    raise SystemExit(main() or pipeline_figure())
+    raise SystemExit(main())

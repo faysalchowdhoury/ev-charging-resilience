@@ -106,3 +106,7 @@ Descriptive statistics and intervals, time-of-week baselines, ridge/Poisson GLM,
 
 ## Stage 0 gate
 **No-go for training; go for source verification.** See `reports/source_audit/go_no_go.md`.
+
+## Figure 1 pipeline
+
+`pipelines/ev_access_pipeline/` holds typed stage collectors (`stage_01_ingest` to `stage_06_counterfactuals`) and `stage_07_render_fig1`. Stages 01-06 read the result tables the analysis scripts already wrote, check them (for example record conservation in the funnel, simulated labels on every counterfactual row, a closed uptime gate without telemetry) and write manifests to `reports/pipeline/`. They do not recompute the results. Stage 07 draws `paper/figures/fig1_pipeline.{pdf,svg,png}` only from those manifests. Run `PYTHONPATH=src:. python -m pipelines.ev_access_pipeline.run_all`; `tests/test_fig1_pipeline.py` checks that every box number matches its manifest, that legend styles match the drawn classes, and that no arrow is diagonal or crosses a box.

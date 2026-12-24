@@ -1,0 +1,29 @@
+{
+  "checks": {
+    "afdc_rows_match_funnel": true,
+    "osm_sha256_matches_recorded": true
+  },
+  "counts": {
+    "afdc_file_sha256": "1111d99079eae119d1163b552e819944b7624d93761606113201aae8a654f4cd",
+    "afdc_rows": 92482,
+    "afdc_snapshot_date": "2026-12-23",
+    "osm_elements": 2252,
+    "osm_sha256": "4b849c5aab232e58dfc64756d151c57e67118b7aeaf7514788deb532cf1deac7",
+    "population": 331449281,
+    "tracts": 84414
+  },
+  "evidence_class": "reported",
+  "inputs": [
+    {
+      "path": "paper/tables/station_funnel.csv",
+      "sha256": "a330ce3929ad660a14b95dadf6c348481924db65593681e1146e6a84976cfec7"
+    },
+    {
+      "path": "paper/tables/osm_inventory_comparison.csv",
+      "sha256": "3f130421f0f569259ad387e484b050f6a05ba347e68679a593ededb591c2fd36"
+    }
+  ],
+  "notes": [],
+  "stage": "01_ingest",
+  "title": "Ingest"
+}

@@ -1,0 +1,35 @@
+{
+  "checks": {
+    "all_rows_simulated": true,
+    "outputs_under_simulated_dir": true
+  },
+  "counts": {
+    "events_per_radius": 300,
+    "radii_km": [
+      5,
+      10,
+      25
+    ],
+    "random_pct": [
+      5,
+      10,
+      20
+    ]
+  },
+  "evidence_class": "simulated",
+  "inputs": [
+    {
+      "path": "paper/tables/simulated/simulated_random_sensitivity.csv",
+      "sha256": "7ad68a9cd65a402edc9119dad55389a25142e405518bc0641885b8047faeec7b"
+    },
+    {
+      "path": "paper/tables/simulated/simulated_event_distribution.csv",
+      "sha256": "ea70468be75ecedcb71bf7abbd813a437f3872d5cffae008d436dc3fc598928f"
+    }
+  ],
+  "notes": [
+    "Counterfactual scenarios, not forecasts or observed outages."
+  ],
+  "stage": "06_counterfactuals",
+  "title": "Counterfactual removals"
+}

@@ -56,8 +56,8 @@ Uptime, failed sessions and observed recovery lie outside what this registry can
 Stations come from one download of the AFDC electric station file for the United States, retrieved on 23 December 2026 through the public developer interface; the file has 92,482 rows. Population comes from the 2020 Census tract centers of population \citep{census_cenpop}, joined to 2020 Gazetteer land areas \citep{census_gaz}. Together they give 84,414 tracts and 331,449,281 residents across the country and the District of Columbia. Column names were checked against the published field documentation \citep{afdc_fields} and the downloaded headers before use, and file checksums are recorded in the repository manifests. The snapshot is cross-sectional rather than a 2020 inventory, and no time series is analyzed. Station data are administrative reports and are labelled \emph{reported}. Tract distances and road routes are labelled \emph{modeled} and removal results \emph{simulated}. Results of the three classes go to separate tables, and the code refuses to write counterfactual rows to observed or reported outputs. Figure~\ref{fig:arch} shows the pipeline. Registry and census inputs pass through eligibility rules into potential accessibility, a road validation, an observability audit and station removals. The port-status branch that would support uptime stays empty.
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.92\textwidth]{fig0_design_pipeline.pdf}
-\caption{Study pipeline with evidence classes; the port-status branch is absent, so uptime is not computed.}
+\includegraphics[width=\textwidth]{fig1_pipeline.pdf}
+\caption{Study pipeline stages 01 to 06 with evidence classes. Registry and census inputs pass an eligibility funnel into access, road validation, an OSM cross-check and simulated removals; the dashed branch is absent.}
 \label{fig:arch}
 \end{figure}
 \FloatBarrier

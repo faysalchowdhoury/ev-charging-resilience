@@ -1,0 +1,607 @@
+{
+  "boxes": [
+    {
+      "id": "afdc",
+      "cls": "reported",
+      "stage": "01",
+      "text": [
+        "AFDC station registry",
+        "92,482 electric records",
+        "snapshot 2026-12-23"
+      ],
+      "bindings": [
+        {
+          "stage": "01_ingest",
+          "key": "afdc_rows",
+          "fmt": "int",
+          "value": 92482,
+          "text": "92,482"
+        },
+        {
+          "stage": "01_ingest",
+          "key": "afdc_snapshot_date",
+          "fmt": "str",
+          "value": "2026-12-23",
+          "text": "2026-12-23"
+        }
+      ],
+      "x": 0.0,
+      "y": 47.0,
+      "w": 17.5,
+      "h": 12.5
+    },
+    {
+      "id": "census",
+      "cls": "reported",
+      "stage": "01",
+      "text": [
+        "Census 2020 tracts",
+        "84,414 tracts",
+        "331.4M residents"
+      ],
+      "bindings": [
+        {
+          "stage": "01_ingest",
+          "key": "tracts",
+          "fmt": "int",
+          "value": 84414,
+          "text": "84,414"
+        },
+        {
+          "stage": "01_ingest",
+          "key": "population",
+          "fmt": "millions1",
+          "value": 331449281,
+          "text": "331.4M"
+        }
+      ],
+      "x": 41.25,
+      "y": 65.0,
+      "w": 17.5,
+      "h": 10.0
+    },
+    {
+      "id": "osm",
+      "cls": "reported",
+      "stage": "01",
+      "text": [
+        "OSM Overpass extract",
+        "2,252 elements"
+      ],
+      "bindings": [
+        {
+          "stage": "01_ingest",
+          "key": "osm_elements",
+          "fmt": "int",
+          "value": 2252,
+          "text": "2,252"
+        }
+      ],
+      "x": 61.875,
+      "y": 10.5,
+      "w": 17.5,
+      "h": 12.5
+    },
+    {
+      "id": "funnel",
+      "cls": "reported",
+      "stage": "02",
+      "text": [
+        "Eligibility funnel",
+        "92,482 to 16,104 stations",
+        "76,378 excluded, conserved"
+      ],
+      "bindings": [
+        {
+          "stage": "02_funnel_and_qc",
+          "key": "total",
+          "fmt": "int",
+          "value": 92482,
+          "text": "92,482"
+        },
+        {
+          "stage": "02_funnel_and_qc",
+          "key": "final",
+          "fmt": "int",
+          "value": 16104,
+          "text": "16,104"
+        },
+        {
+          "stage": "02_funnel_and_qc",
+          "key": "excluded",
+          "fmt": "int",
+          "value": 76378,
+          "text": "76,378"
+        }
+      ],
+      "x": 20.625,
+      "y": 47.0,
+      "w": 17.5,
+      "h": 12.5
+    },
+    {
+      "id": "obs",
+      "cls": "reported",
+      "stage": "03",
+      "text": [
+        "Registry observability",
+        "17,100 DC fast records",
+        "stale 0.4% to 43.0%"
+      ],
+      "bindings": [
+        {
+          "stage": "03_observability",
+          "key": "dc_fast_records",
+          "fmt": "int",
+          "value": 17100,
+          "text": "17,100"
+        },
+        {
+          "stage": "03_observability",
+          "key": "stale_largest_network",
+          "fmt": "pct1",
+          "value": 0.0041452626985858,
+          "text": "0.4%"
+        },
+        {
+          "stage": "03_observability",
+          "key": "stale_non_networked",
+          "fmt": "pct1",
+          "value": 0.4296355718542287,
+          "text": "43.0%"
+        }
+      ],
+      "x": 20.625,
+      "y": 29.0,
+      "w": 17.5,
+      "h": 12.5
+    },
+    {
+      "id": "access",
+      "cls": "modeled",
+      "stage": "04",
+      "text": [
+        "Straight-line access",
+        "83.8% within 10 km",
+        "95.5% within 25 km"
+      ],
+      "bindings": [
+        {
+          "stage": "04_accessibility",
+          "key": "straight_10km",
+          "fmt": "pct1",
+          "value": 0.8379861593363963,
+          "text": "83.8%"
+        },
+        {
+          "stage": "04_accessibility",
+          "key": "threshold_short_km",
+          "fmt": "int",
+          "value": 10,
+          "text": "10"
+        },
+        {
+          "stage": "04_accessibility",
+          "key": "straight_25km",
+          "fmt": "pct1",
+          "value": 0.9549735092048668,
+          "text": "95.5%"
+        },
+        {
+          "stage": "04_accessibility",
+          "key": "threshold_long_km",
+          "fmt": "int",
+          "value": 25,
+          "text": "25"
+        }
+      ],
+      "x": 41.25,
+      "y": 47.0,
+      "w": 17.5,
+      "h": 12.5
+    },
+    {
+      "id": "road",
+      "cls": "modeled",
+      "stage": "04",
+      "text": [
+        "Road validation (OSRM)",
+        "1,500 draws, 12,000 routes",
+        "road share 77.4%, 93.0%"
+      ],
+      "bindings": [
+        {
+          "stage": "04_accessibility",
+          "key": "road_draws",
+          "fmt": "int",
+          "value": 1500,
+          "text": "1,500"
+        },
+        {
+          "stage": "04_accessibility",
+          "key": "road_routes",
+          "fmt": "int",
+          "value": 12000,
+          "text": "12,000"
+        },
+        {
+          "stage": "04_accessibility",
+          "key": "road_10km",
+          "fmt": "pct1",
+          "value": 0.7737043339550946,
+          "text": "77.4%"
+        },
+        {
+          "stage": "04_accessibility",
+          "key": "road_25km",
+          "fmt": "pct1",
+          "value": 0.9295926911484236,
+          "text": "93.0%"
+        }
+      ],
+      "x": 61.875,
+      "y": 47.0,
+      "w": 17.5,
+      "h": 12.5
+    },
+    {
+      "id": "results",
+      "cls": "modeled",
+      "stage": "04",
+      "text": [
+        "Access tables and maps",
+        "state, density, connector"
+      ],
+      "bindings": [],
+      "x": 82.5,
+      "y": 47.0,
+      "w": 17.5,
+      "h": 12.5
+    },
+    {
+      "id": "counter",
+      "cls": "simulated",
+      "stage": "06",
+      "text": [
+        "Counterfactual removals",
+        "random 5, 10, 20%",
+        "300 events at 5, 10, 25 km"
+      ],
+      "bindings": [
+        {
+          "stage": "06_counterfactuals",
+          "key": "random_pct",
+          "fmt": "list",
+          "value": [
+            5,
+            10,
+            20
+          ],
+          "text": "5, 10, 20"
+        },
+        {
+          "stage": "06_counterfactuals",
+          "key": "events_per_radius",
+          "fmt": "int",
+          "value": 300,
+          "text": "300"
+        },
+        {
+          "stage": "06_counterfactuals",
+          "key": "radii_km",
+          "fmt": "list",
+          "value": [
+            5,
+            10,
+            25
+          ],
+          "text": "5, 10, 25"
+        }
+      ],
+      "x": 41.25,
+      "y": 29.0,
+      "w": 17.5,
+      "h": 12.5
+    },
+    {
+      "id": "xcheck",
+      "cls": "modeled",
+      "stage": "05",
+      "text": [
+        "OSM cross-check",
+        "2,199 sites, 89.3% matched",
+        "236 unmatched added"
+      ],
+      "bindings": [
+        {
+          "stage": "05_cross_check",
+          "key": "osm_sites",
+          "fmt": "int",
+          "value": 2199,
+          "text": "2,199"
+        },
+        {
+          "stage": "05_cross_check",
+          "key": "matched_share",
+          "fmt": "pct1",
+          "value": 0.8926784902228285,
+          "text": "89.3%"
+        },
+        {
+          "stage": "05_cross_check",
+          "key": "unmatched_added",
+          "fmt": "int",
+          "value": 236,
+          "text": "236"
+        }
+      ],
+      "x": 61.875,
+      "y": 29.0,
+      "w": 17.5,
+      "h": 12.5
+    },
+    {
+      "id": "simout",
+      "cls": "simulated",
+      "stage": "06",
+      "text": [
+        "Lost reach, added distance"
+      ],
+      "bindings": [],
+      "x": 41.25,
+      "y": 10.5,
+      "w": 17.5,
+      "h": 12.5
+    },
+    {
+      "id": "absent_in",
+      "cls": "absent",
+      "stage": "03",
+      "text": [
+        "Port status, attempts",
+        "absent"
+      ],
+      "bindings": [],
+      "x": 0.0,
+      "y": 10.5,
+      "w": 17.5,
+      "h": 12.5
+    },
+    {
+      "id": "gate",
+      "cls": "absent",
+      "stage": "03",
+      "text": [
+        "Uptime, reliability",
+        "not computed"
+      ],
+      "bindings": [],
+      "x": 20.625,
+      "y": 10.5,
+      "w": 17.5,
+      "h": 12.5
+    }
+  ],
+  "edges": [
+    {
+      "src": "afdc",
+      "dst": "funnel",
+      "dashed": false,
+      "points": [
+        [
+          17.5,
+          53.25
+        ],
+        [
+          20.625,
+          53.25
+        ]
+      ]
+    },
+    {
+      "src": "funnel",
+      "dst": "access",
+      "dashed": false,
+      "points": [
+        [
+          38.125,
+          53.25
+        ],
+        [
+          41.25,
+          53.25
+        ]
+      ]
+    },
+    {
+      "src": "census",
+      "dst": "access",
+      "dashed": false,
+      "points": [
+        [
+          50.0,
+          65.0
+        ],
+        [
+          50.0,
+          59.5
+        ]
+      ]
+    },
+    {
+      "src": "access",
+      "dst": "road",
+      "dashed": false,
+      "points": [
+        [
+          58.75,
+          53.25
+        ],
+        [
+          61.875,
+          53.25
+        ]
+      ]
+    },
+    {
+      "src": "road",
+      "dst": "results",
+      "dashed": false,
+      "points": [
+        [
+          79.375,
+          53.25
+        ],
+        [
+          82.5,
+          53.25
+        ]
+      ]
+    },
+    {
+      "src": "funnel",
+      "dst": "obs",
+      "dashed": false,
+      "points": [
+        [
+          29.375,
+          47.0
+        ],
+        [
+          29.375,
+          41.5
+        ]
+      ]
+    },
+    {
+      "src": "access",
+      "dst": "counter",
+      "dashed": false,
+      "points": [
+        [
+          45.5,
+          47.0
+        ],
+        [
+          45.5,
+          41.5
+        ]
+      ]
+    },
+    {
+      "src": "access",
+      "dst": "xcheck",
+      "dashed": false,
+      "points": [
+        [
+          54.0,
+          47.0
+        ],
+        [
+          54.0,
+          44.25
+        ],
+        [
+          70.625,
+          44.25
+        ],
+        [
+          70.625,
+          41.5
+        ]
+      ]
+    },
+    {
+      "src": "osm",
+      "dst": "xcheck",
+      "dashed": false,
+      "points": [
+        [
+          70.625,
+          23.0
+        ],
+        [
+          70.625,
+          29.0
+        ]
+      ]
+    },
+    {
+      "src": "counter",
+      "dst": "simout",
+      "dashed": false,
+      "points": [
+        [
+          50.0,
+          29.0
+        ],
+        [
+          50.0,
+          23.0
+        ]
+      ]
+    },
+    {
+      "src": "absent_in",
+      "dst": "gate",
+      "dashed": true,
+      "points": [
+        [
+          17.5,
+          16.75
+        ],
+        [
+          20.625,
+          16.75
+        ]
+      ]
+    },
+    {
+      "src": "obs",
+      "dst": "gate",
+      "dashed": true,
+      "points": [
+        [
+          29.375,
+          29.0
+        ],
+        [
+          29.375,
+          23.0
+        ]
+      ]
+    }
+  ],
+  "legend_classes": [
+    "reported",
+    "modeled",
+    "simulated",
+    "absent"
+  ],
+  "styles": {
+    "reported": {
+      "fc": "#D6EAF8",
+      "ec": "#0072B2",
+      "ls": "-",
+      "label": "reported"
+    },
+    "modeled": {
+      "fc": "#D5EFE6",
+      "ec": "#009E73",
+      "ls": "-",
+      "label": "modeled"
+    },
+    "simulated": {
+      "fc": "#FBE3B8",
+      "ec": "#D55E00",
+      "ls": "-",
+      "label": "simulated"
+    },
+    "absent": {
+      "fc": "#E5E8EC",
+      "ec": "#4C566A",
+      "ls": "--",
+      "label": "absent"
+    }
+  }
+}

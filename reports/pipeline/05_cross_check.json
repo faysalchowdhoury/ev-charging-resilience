@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "is_not_synthetic": true
+  },
+  "counts": {
+    "delta_10km_pts": 0.08134276206198665,
+    "delta_25km_pts": 0.05145462964514236,
+    "match_radius_m": 250.0,
+    "matched_share": 0.8926784902228285,
+    "merge_radius_m": 150.0,
+    "osm_sites": 2199,
+    "unmatched_added": 236
+  },
+  "evidence_class": "modeled",
+  "inputs": [
+    {
+      "path": "paper/tables/osm_inventory_comparison.csv",
+      "sha256": "3f130421f0f569259ad387e484b050f6a05ba347e68679a593ededb591c2fd36"
+    }
+  ],
+  "notes": [
+    "The OSM extract is sparse; the check supports robustness to added sites, not registry completeness."
+  ],
+  "stage": "05_cross_check",
+  "title": "Inventory cross-check"
+}

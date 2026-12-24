@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "conserved_all": true,
+    "conserved_dc_any": true,
+    "conserved_dc_ccs": true,
+    "conserved_dc_nacs": true,
+    "conserved_l2plus": true
+  },
+  "counts": {
+    "excluded": 76378,
+    "final": 16104,
+    "n_steps": 5,
+    "total": 92482
+  },
+  "evidence_class": "reported",
+  "inputs": [
+    {
+      "path": "paper/tables/station_funnel.csv",
+      "sha256": "a330ce3929ad660a14b95dadf6c348481924db65593681e1146e6a84976cfec7"
+    }
+  ],
+  "notes": [],
+  "stage": "02_funnel_and_qc",
+  "title": "Eligibility funnel"
+}

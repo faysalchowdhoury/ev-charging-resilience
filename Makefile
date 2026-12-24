@@ -4,7 +4,7 @@ PY ?= python
 PYTHONPATH := src
 export PYTHONPATH
 
-.PHONY: lint test validate-sources panel train stress figures dry-run
+.PHONY: lint test validate-sources panel train stress figures dry-run fig1
 
 lint:
 	$(PY) -m ruff check src scripts tests
@@ -39,3 +39,7 @@ dry-run:
 	$(PY) scripts/run_experiments.py --stage train --dry-run
 	$(PY) scripts/run_experiments.py --stage stress --dry-run
 	$(PY) scripts/render_figures.py --dry-run
+
+# Stage manifests (reports/pipeline) from existing result tables, then Figure 1 from those manifests.
+fig1:
+	PYTHONPATH=src:. $(PY) -m pipelines.ev_access_pipeline.run_all

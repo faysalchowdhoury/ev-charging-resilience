@@ -1,0 +1,34 @@
+{
+  "checks": {
+    "all_routes_ok": true,
+    "evidence_class_modeled": true
+  },
+  "counts": {
+    "road_10km": 0.7737043339550946,
+    "road_25km": 0.9295926911484236,
+    "road_draws": 1500,
+    "road_routes": 12000,
+    "routes_k": 8,
+    "routes_k20": 3600,
+    "straight_10km": 0.8379861593363963,
+    "straight_25km": 0.9549735092048668,
+    "threshold_long_km": 25,
+    "threshold_short_km": 10
+  },
+  "evidence_class": "modeled",
+  "inputs": [
+    {
+      "path": "paper/tables/national_coverage.csv",
+      "sha256": "3b4902ea93d9e6ad615b78658399cd416f0986d1a881681451740ea0ea848705"
+    },
+    {
+      "path": "paper/tables/road_direct_national_estimate.csv",
+      "sha256": "5c8a1dbd7c1902effbe950d34c5861792c9ffc08831a45d37b0735cf41f8eefa"
+    }
+  ],
+  "notes": [
+    "Road shares are sample-based estimates from a population-weighted tract sample, not a full routed analysis."
+  ],
+  "stage": "04_accessibility",
+  "title": "Accessibility"
+}
