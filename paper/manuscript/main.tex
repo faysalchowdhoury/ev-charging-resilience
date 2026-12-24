@@ -60,13 +60,9 @@ Stations come from one download of the AFDC electric station file for the United
 \caption{Study pipeline with evidence classes. Registry and census inputs pass an eligibility funnel into access, road validation, an OSM cross-check and simulated removals; the dashed branch is absent.}
 \label{fig:arch}
 \end{figure}
-\FloatBarrier
 
 \subsection{Station eligibility}
 A station counts toward a scenario only if it lies in the 50 states or DC and belongs to the charger class of the scenario. It must also carry the registry status code for available (E), be public and unrestricted, and have coordinates. Temporarily unavailable (T) and planned (P) stations are excluded in the baseline. Stations with unknown access are excluded rather than assumed open. We use four scenarios: DC fast with any connector, DC fast with a CCS connector, DC fast with a NACS connector, and Level~2 or DC fast. Charger class is by far the largest restriction: 75,355 of the 92,455 in-scope records are not DC fast. Status removes 586 further DC fast stations and the access rule 410. In all, 16,104 of the 17,100 DC fast records (94.2\%) enter the coverage calculation. Table~\ref{tab:funnel} lists the number of stations left after each step, from all electric records to the DC fast stations with coordinates. It shows that charger class is by far the largest restriction and that the status and access rules remove few DC fast stations.
-
-\input{tables/tab_funnel}
-\FloatBarrier
 
 
 \subsection{Distance-based potential accessibility}
@@ -75,6 +71,8 @@ For tract $i$ with population $p_i$ and straight-line distance $d_{i}$ from its 
 S(k)=\frac{\sum_i p_i\,A_i(k)}{\sum_i p_i},
 \end{equation}
 with $k=10$ and $25$~km, where $A_i(k)$ denotes whether tract $i$ has an eligible station within $k$ km and $p_i$ denotes its population. Within each state and each density proxy class we compute the same population-weighted share, and distances use a ball-tree haversine search \citep{pedregosa2011}. The measure ignores road geometry, congestion, queues and station functionality, so we call it \emph{distance-based potential accessibility} throughout. A tract center stands in for all residents of the tract.
+
+\input{tables/tab_funnel}
 
 Density proxy classes use residents per square mile of land area: sparse below 100, intermediate from 100 to under 1,000, and dense at 1,000 or more. The classes are a proxy and are not the Census urban--rural classification. Tracts with no land area or no population are left unclassified and carry no weight.
 
@@ -104,7 +102,6 @@ All analysis is written in Python with pandas, NumPy and scikit-learn. Every ran
 Table~\ref{tab:national} reports, for each station set, the share of residents within 10 and 25~km of an eligible station, with the range across the 50 states and DC. For DC fast stations, 83.8\% of residents (277,749,910 of 331,449,281) live within 10~km and 95.5\% within 25~km. Restricting to stations with a CCS connector lowers these shares to 81.9\% and 94.7\%, and restricting to NACS lowers them to 73.4\% and 89.9\%. Including Level~2 stations raises them to 89.8\% and 97.9\%. Values by jurisdiction differ much more than the national numbers suggest. At 25~km the DC fast share runs from 68.9\% in Montana to 100\% in Connecticut, with a state median of 94.7\%, and half of the jurisdictions lie between 87.4\% and 98.2\%.
 
 \input{tables/tab_national}
-\FloatBarrier
 
 Figure~\ref{fig:map} shows the 25~km DC fast share by state, as a map in panel a and as a ranking of all 51 jurisdictions in panel b. Alaska and Hawaii are repositioned on the map and not to scale. Connecticut, Delaware and the District of Columbia reach 100\% at 25~km. At 10~km the lowest share is in Mississippi, at 49.5\%.
 
@@ -121,7 +118,6 @@ Figure~\ref{fig:map} shows the 25~km DC fast share by state, as a map in panel a
 \caption{State population share within 25 km of an eligible DC fast station. (a) Map; (b) ranking of all 51 jurisdictions.}
 \label{fig:map}
 \end{figure}
-\FloatBarrier
 
 The ranking in panel b is led by Connecticut, Delaware and the District of Columbia. Montana, North Dakota, Arkansas, Mississippi and South Dakota are the lowest, between 68.9\% and 74.1\%, so the ranking spans more than 30 percentage points. They fall in two groups: Montana, North Dakota and South Dakota in the northern plains, and Arkansas and Mississippi along the lower Mississippi River.
 
@@ -132,7 +128,6 @@ A between-state bootstrap of the national 25~km DC fast share gives 93.6\% to 96
 Table~\ref{tab:density} reports, for each density class, the resident population, the share within 10 and 25~km of an eligible DC fast station and the population-weighted median distance to the nearest station. The national share conceals a gap by density. Within 25~km live 99.5\% of people in dense tracts, 95.2\% in intermediate tracts and 74.5\% in sparse tracts, so sparse and dense tracts differ by about 25 percentage points. At 10~km the shares are 97.6\%, 73.9\% and 27.2\%, and the median distance is 2.3~km in dense tracts and 15.8~km in sparse tracts.
 
 \input{tables/tab_density}
-\FloatBarrier
 
 Sparse tracts hold 40,903,781 residents, and the connector gap compounds the problem for them, since their 25~km share is only 52.0\% for NACS stations. Figure~\ref{fig:ineq} shows the distribution behind these shares. Panel a plots the cumulative distribution of distance to the nearest eligible station by density class, and panel b shows the spread of state shares at 25~km for each station set.
 
@@ -142,13 +137,11 @@ Sparse tracts hold 40,903,781 residents, and the connector gap compounds the pro
 \caption{Potential access to public DC fast charging. (a) Distance to the nearest eligible station by density proxy class; (b) state shares within 25 km by station set, with medians and national values.}
 \label{fig:ineq}
 \end{figure}
-\FloatBarrier
 
 \subsection{Road-distance validation}
 Table~\ref{tab:road} summarizes the routed sample by density class. It gives the number of draws and the median ratio of road to straight-line distance, with its interquartile range. Next come the share of tracts above the 1.3 factor assumed in our proxy and the shares meeting the 25~km criterion by straight line, by road, and by straight line only. The last column is the median distance from the tract center to the nearest road. Road distance exceeds straight-line distance in every class. The median ratio is 1.44 in dense tracts, 1.40 in intermediate tracts and 1.37 in sparse tracts, and 75\%, 67\% and 63\% of tracts exceed 1.3. Circuity is highest in dense tracts, where 99\% of draws also meet the 25~km criterion by either measure. Agreement is weaker elsewhere. In intermediate tracts 96\% meet the criterion by straight line and 92\% by road, and in sparse tracts 76\% meet it by straight line against 62\% by road. The criterion is met by straight line but not by road in 13.6\% of sparse draws.
 
 \input{tables/tab_road}
-\FloatBarrier
 
 Figure~\ref{fig:road} plots the sampled pairs and the ratios by class. Panel a plots road against straight-line distance to the nearest eligible station, with the dashed line at the assumed 1.3 factor, and panel b gives the ratio by density class. At 10~km the shares fall from 98\% to 96\% in dense draws, from 75\% to 59\% in intermediate draws and from 34\% to 21\% in sparse draws. The median driving time to the best candidate station is 5.9, 11.1 and 22.7 minutes by class. Tract centers lie a median 18, 59 and 166~m from the nearest road, which is small relative to the distances involved.
 
@@ -158,7 +151,6 @@ Figure~\ref{fig:road} plots the sampled pairs and the ratios by class. Panel a p
 \caption{Road versus straight-line distance for 1,500 population-weighted draws. (a) Nearest eligible station; the dashed line is the assumed 1.3 factor. (b) Ratio by density class.}
 \label{fig:road}
 \end{figure}
-\FloatBarrier
 
 Among dense, intermediate and sparse draws, 77\%, 73\% and 70\% have the station nearest by straight line as their best road station. For 97\%, 94\% and 95\% it is among the nearest three. In the 20-candidate check on 180 tracts, the best road station never lay beyond the eighth in any class. It lay beyond the third in 3.3\%, 5.0\% and 8.3\% of dense, intermediate and sparse tracts. Using three stations instead of eight moves the national figures by at most 0.1 percentage points.
 
@@ -168,7 +160,6 @@ We combined the exact straight-line share for all residents with the paired diff
 Table~\ref{tab:observability} gives record freshness and status by network and charger class. Freshness varies by network more than by charger class. Among stations of non-networked providers, 43.0\% had not been confirmed in the year before the snapshot and the median record age was 344 days. The largest network (50,419 stations) shows 0.4\% and a median of 0 days. One other network with more than 500 stations (SWTCH) also has a median age of 344 days. The two Tesla networks have medians of 118 and 188 days and 13.0\% and 0.0\% of records older than a year.
 
 \input{tables/tab_observability}
-\FloatBarrier
 
 Figure~\ref{fig:stale} ranks the networks with at least 500 stations by the share of records older than a year. The oldest records are concentrated in non-networked stations, SWTCH and the residual group of smaller networks.
 
@@ -178,7 +169,6 @@ Figure~\ref{fig:stale} ranks the networks with at least 500 stations by the shar
 \caption{Share of records not re-confirmed in 365 days, for networks with at least 500 stations; this is record age, not quality.}
 \label{fig:stale}
 \end{figure}
-\FloatBarrier
 
 By class, 3.9\% of the 17,100 DC fast records and 7.1\% of the 74,864 Level~2 records were not confirmed in 365 days. The share of stations with status T was 2.9\% for DC fast; among networks it ranges from 0.0\% to 13.9\% (EV Connect). These T shares describe a single date and are not outage rates. A station in a network that reports by interface leaves the Station Locator after six months as T \citep{afdc_release}, so long outages may be missing from them. The registry contains no port-status time series that could turn these shares into availability.
 
@@ -189,19 +179,16 @@ In the OpenStreetMap extract, 2,252 tagged elements merge into 2,199 sites in sc
 Table~\ref{tab:sensitivity} reports national DC fast coverage at 10 and 25~km for the baseline of status E stations and for each relaxed eligibility rule. Relaxing each rule in turn leaves the headline stable. Including 485 status T stations raises 25~km coverage from 95.50\% to 95.68\%. Dropping approximate geocodes changes the 10~km figure by 0.01 percentage points and the 25~km figure not at all. The travel-distance assumption matters far more than either rule, as the previous subsection shows.
 
 \input{tables/tab_sensitivity}
-\FloatBarrier
 
 
 \subsection{Simulated station removal}
 Table~\ref{tab:random} compares the share of people losing all 25~km reach after random removal of 5\%, 10\% and 20\% of stations with the share expected under independent removal. Rows are grouped by the number of stations near the tract before removal. Among people whose only station within 25~km is removed, 5.41\%, 10.7\% and 19.79\% lose all reach, against 5.0\%, 10.0\% and 20.0\% expected. For tracts with two to four stations the simulated shares are 0.05\%, 0.5\% and 1.87\%, against 0.1\%, 0.41\% and 1.81\% expected. Bins with five or more stations are zero at the rounding used. The gradient follows from the removal rule, so it demonstrates the arithmetic of redundancy under independence. It is not an empirical estimate of how US charging networks fail.
 
 \input{tables/tab_random}
-\FloatBarrier
 
 Localized removals give a different picture, which Table~\ref{tab:events} summarizes by radius across 300 events per radius. Most events have little effect on the share losing all reach: the median is zero at 5 and 10~km and 3.3\% at 25~km. The upper tail is wide, with main-draw 90th percentiles of 13.1\%, 37.3\% and 57.9\% at 5, 10 and 25~km, but it is not stable across draws, as shown below. At least one event at each radius left all of the nearby population without reach.
 
 \input{tables/tab_events}
-\FloatBarrier
 
 The localized-removal results are sensitive to where event centers fall, most of all in the upper tail at 5~km. A second draw of 300 centers leaves the median stable, at zero for 5 and 10~km and 4.8\% at 25~km. The 90th percentile at 5~km is 13.1\% in the main draw and 37.9\% in the second. Resampling 100 of the 300 events gives a 5th to 95th percentile range for it of 1.8\% to 52.8\%. Events centered in dense tracts have a 90th percentile of 0.9\% at 5~km. For intermediate and sparse centers it is 70.6\% and 51.1\%, from only 67 and 31 events. We therefore treat the 5~km upper tail as exploratory, not as a stable estimate. It brackets the outcomes possible under the stated design, and it gives neither the probability nor the expected severity of real outages.
 
@@ -227,7 +214,6 @@ Simulation shows where redundancy matters under stated assumptions. Under indepe
 Table~\ref{tab:compare} lines up the dimensions on which this study differs from the two studies we read in full. One works along roads at county scale and the other by community type at tract scale. Our additions are the audit of record age, the separation of evidence classes and the removal scenarios, set beside access measures of a familiar kind.
 
 \input{tables/tab_comparison}
-\FloatBarrier
 
 Record age is not station quality. The 43.0\% of non-networked stations without a confirmation in the past year says that the registry has no recent check on them, not that they are broken or unused. For planners, distance to a listed station should be read as an upper bound on access. Registry-based screening of coverage gaps leans most heavily on individual records where stations are few, because each one carries more of the access. We did not test whether records are older in such places. For data policy, the most valuable addition is open port-level status with a defined eligible-time denominator, which would make operational availability measurable. The analysis code already refuses to compute availability or reliability without such inputs.
 

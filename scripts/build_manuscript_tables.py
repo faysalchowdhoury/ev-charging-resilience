@@ -20,8 +20,8 @@ def xcols(c):
     return c[0] + "".join({"r": "R", "c": "C", "l": "X"}.get(x, x) for x in c[1:])
 
 
-def wrap(label, caption, cols, header, rows, note=None):
-    out = ["\\begin{table}[htbp]", "\\centering", "\\footnotesize", "\\setlength{\\tabcolsep}{4pt}", f"\\caption{{{caption}}}", f"\\label{{{label}}}",
+def wrap(label, caption, cols, header, rows, note=None, place="htbp"):
+    out = [f"\\begin{{table}}[{place}]", "\\centering", "\\footnotesize", "\\setlength{\\tabcolsep}{4pt}", f"\\caption{{{caption}}}", f"\\label{{{label}}}",
            f"\\begin{{tabularx}}{{\\textwidth}}{{{xcols(cols)}}}", "\\toprule", " & ".join(header) + " \\\\", "\\midrule"]
     out += [" & ".join(r) + " \\\\" for r in rows]
     out += ["\\bottomrule", "\\end{tabularx}"]
@@ -138,7 +138,7 @@ def main() -> int:
     rows = [[r["step"].replace("&", "\\&"), n(r["n_stations"]), "" if r["n_removed_at_step"] == 0 else n(r["n_removed_at_step"])] for _, r in fu.iterrows()]
     (out / "tab_funnel.tex").write_text(wrap(
         "tab:funnel", "Station funnel from the AFDC snapshot to the DC fast stations used for coverage.", "lrr",
-        ["Step", "Stations remaining", "Removed"], rows), encoding="utf-8")
+        ["Step", "Stations remaining", "Removed"], rows, place="htbp"), encoding="utf-8")
     for i, r in fu.reset_index(drop=True).iterrows():
         F[f"funnel_{i}"] = int(r["n_stations"])
 
