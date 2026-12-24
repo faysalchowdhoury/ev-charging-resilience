@@ -1,0 +1,16 @@
+removal_probability,redundancy_bin,population_weight,observed_share_losing_all,expected_if_independent_p_pow_k,evidence_class,is_synthetic_fixture,note
+0.05,1,53250435,0.05410237493834558,0.05,simulated,False,counterfactual sensitivity of removal results; not observed outages
+0.05,2-4,151487725,0.000506681316918582,0.0009854380501373957,simulated,False,counterfactual sensitivity of removal results; not observed outages
+0.05,5-9,175982875,0.0,8.483267547800063e-08,simulated,False,counterfactual sensitivity of removal results; not observed outages
+0.05,10-19,247507425,0.0,1.4098768620279407e-14,simulated,False,counterfactual sensitivity of removal results; not observed outages
+0.05,20+,954397955,0.0,1.8217406465727882e-28,simulated,False,counterfactual sensitivity of removal results; not observed outages
+0.1,1,53250435,0.10703339794313417,0.1,simulated,False,counterfactual sensitivity of removal results; not observed outages
+0.1,2-4,151487725,0.004972449087871641,0.004124995662189793,simulated,False,counterfactual sensitivity of removal results; not observed outages
+0.1,5-9,175982875,0.0,2.840292567529654e-06,simulated,False,counterfactual sensitivity of removal results; not observed outages
+0.1,10-19,247507425,0.0,1.511824951640837e-11,simulated,False,counterfactual sensitivity of removal results; not observed outages
+0.1,20+,954397955,0.0,2.0176166464696375e-22,simulated,False,counterfactual sensitivity of removal results; not observed outages
+0.2,1,53250435,0.19785182975500576,0.2,simulated,False,counterfactual sensitivity of removal results; not observed outages
+0.2,2-4,151487725,0.018710486278673735,0.01814674592281322,simulated,False,counterfactual sensitivity of removal results; not observed outages
+0.2,5-9,175982875,0.0,0.00010021324228053443,simulated,False,counterfactual sensitivity of removal results; not observed outages
+0.2,10-19,247507425,0.0,1.7123965114329556e-08,simulated,False,counterfactual sensitivity of removal results; not observed outages
+0.2,20+,954397955,0.0,2.3810269014264964e-16,simulated,False,counterfactual sensitivity of removal results; not observed outages

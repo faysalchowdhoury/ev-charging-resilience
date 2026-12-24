@@ -2,16 +2,16 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\caption{Road-distance validation on a stratified tract sample: ratio of road to straight-line distance and agreement of the 25 km criterion.}
+\caption{Road-distance validation on a population-weighted tract sample: ratio of road to straight-line distance and agreement of the 25 km criterion.}
 \label{tab:road}
 \begin{tabularx}{\textwidth}{lRRRRRRR}
 \toprule
-Class & Tracts & Median ratio (IQR) & Above 1.3 & Straight 25 km & Road 25 km & Lost by road & Snap (m) \\
+Class & Sampled & Median ratio (IQR) & Above 1.3 & Straight 25 km & Road 25 km & Lost by road & Snap (m) \\
 \midrule
-dense & 200 & 1.44 (1.29--1.71) & 73\% & 99\% & 99\% & 0.0\% & 21 \\
-intermediate & 200 & 1.42 (1.24--1.65) & 68\% & 94\% & 90\% & 4.0\% & 52 \\
-sparse & 200 & 1.34 (1.20--1.53) & 60\% & 72\% & 59\% & 13.5\% & 180 \\
+dense & 500 & 1.44 (1.30--1.67) & 75\% & 99\% & 99\% & 0.0\% & 18 \\
+intermediate & 500 & 1.40 (1.26--1.60) & 67\% & 96\% & 92\% & 4.0\% & 59 \\
+sparse & 500 & 1.37 (1.22--1.59) & 63\% & 76\% & 62\% & 13.6\% & 166 \\
 \bottomrule
 \end{tabularx}
-\par\vspace{3pt}\parbox{\textwidth}{\footnotesize\emph{Note.} MODELED. Tracts are sampled at random within density proxy classes (200 each) and routed with OSRM on OpenStreetMap to their three straight-line-nearest eligible DC fast stations. The ratio is road distance divided by straight-line distance to the nearest station by straight line, and Above 1.3 is the share of tracts with a ratio over 1.3. Straight 25 km and Road 25 km are the shares of tracts within 25 km by each measure, and Lost by road is the share within 25 km by straight line but not by road. Road within 25 km uses the best of those three, so it can overstate road distance when another station is closer by road. Snap is the median distance from the tract center to the nearest road. Class values are unweighted over sampled tracts.}
+\par\vspace{3pt}\parbox{\textwidth}{\footnotesize\emph{Note.} MODELED. Tracts are drawn with probability proportional to population within each density proxy class (500 draws per class, with replacement) and routed with OSRM on OpenStreetMap to their eight straight-line-nearest eligible DC fast stations. The ratio is road distance divided by straight-line distance to the nearest station by straight line, and Above 1.3 is the share of tracts with a ratio over 1.3. Straight 25 km and Road 25 km are the shares of tracts within 25 km by each measure, and Lost by road is the share within 25 km by straight line but not by road. Road 25 km uses the best of the eight, so a station beyond the eight nearest by straight line could be closer by road but is not considered. Snap is the median distance from the tract center to the nearest road. Class values are unweighted over sampled tracts.}
 \end{table}

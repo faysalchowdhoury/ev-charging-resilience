@@ -147,10 +147,19 @@ def main() -> int:
     for _, r in rv.iterrows():
         F[f"rand_{r['redundancy_bin']}_obs"] = round(float(r["observed_share_losing_all"]) * 100, 2)
         F[f"rand_{r['redundancy_bin']}_exp"] = round(float(r["expected_if_independent_p_pow_k"]) * 100, 2)
+    rs = pd.read_csv(t / "simulated" / "simulated_random_sensitivity.csv")
+    rs = rs[rs["redundancy_bin"].isin(["1", "2-4", "5-9"])]
+    rows = []
+    for _, r in rs.iterrows():
+        pr = int(round(float(r["removal_probability"]) * 100))
+        rows.append([f"{pr}\\%", str(r["redundancy_bin"]).replace("-", "--"), n(r["population_weight"]),
+                     pct(r["observed_share_losing_all"], 2), pct(r["expected_if_independent_p_pow_k"], 2)])
+        F[f"randsens_{pr}_{r['redundancy_bin']}_obs"] = round(float(r["observed_share_losing_all"]) * 100, 2)
+        F[f"randsens_{pr}_{r['redundancy_bin']}_exp"] = round(float(r["expected_if_independent_p_pow_k"]) * 100, 2)
     (out / "tab_random.tex").write_text(wrap(
-        "tab:random", "Simulated random removal of 10\\% of DC fast stations: population share losing all 25 km reach, against the analytic expectation.", "lrrr",
-        ["Stations within 25 km", "Population", "Simulated", "Expected $0.1^k$"], rows,
-        note="SIMULATED counterfactual. The expectation is $p^k$ for removal probability $p=0.1$ and $k$ stations (lower bound of each bin shown for $k$ in the bin label). Five seeded replicates."),
+        "tab:random", "Simulated random removal of 5, 10 and 20\\% of stations: share losing all 25 km reach versus the expectation.", "llrrr",
+        ["Removed", "Stations within 25 km", "Population", "Simulated", "Expected $p^k$"], rows,
+        note="SIMULATED counterfactual. The expectation is $p^k$ for removal probability $p$ and $k$ stations (lower bound of each bin used for $k$). Five seeded replicates per probability; bins with 10 or more stations are zero at the rounding used."),
         encoding="utf-8")
 
     ev = pd.read_csv(t / "simulated" / "simulated_event_distribution.csv")
@@ -162,10 +171,31 @@ def main() -> int:
             rows.append([sc.rsplit("_r",1)[1].replace("km", " km"), ml, f(a["median"]), f(a["p25"]) + "--" + f(a["p75"]), f(a["p90"]), f(a["max"])])
             F[f"ev_{sc}_{m}_median"] = round(float(a["median"]), 4); F[f"ev_{sc}_{m}_p90"] = round(float(a["p90"]), 4)
             F[f"ev_{sc}_{m}_max"] = round(float(a["max"]), 4)
+    es = pd.read_csv(t / "simulated" / "simulated_event_sensitivity.csv")
+    es = es[es["metric"] == "share_pop_losing_all_reach"]
+    st_ = pd.read_csv(t / "simulated" / "simulated_event_resampling_stability.csv")
+    cd = pd.read_csv(t / "simulated" / "simulated_event_by_center_density.csv")
+    rows = []
+    for sc in ("localized_removal_r5km", "localized_removal_r10km", "localized_removal_r25km"):
+        m1 = es[(es.scenario_type == sc) & (es.draw == "main_draw")].iloc[0]
+        m2 = es[(es.scenario_type == sc) & (es.draw == "second_draw_new_seed")].iloc[0]
+        sr = st_[(st_.scenario_type == sc) & (st_.n_events_drawn == 100)].iloc[0]
+        cc = {c: cd[(cd.scenario_type == sc) & (cd.center_density_class == c)].iloc[0] for c in ("dense", "intermediate", "sparse")}
+        rad = sc.rsplit("_r", 1)[1].replace("km", " km")
+        rows.append([rad, pct(m1["median"]), pct(m1["p90"]), pct(m2["median"]), pct(m2["p90"]),
+                     pct(sr["p90_p5"]) + "--" + pct(sr["p90_p95"]),
+                     pct(cc["dense"]["p90"]), pct(cc["intermediate"]["p90"]), pct(cc["sparse"]["p90"])])
+        k_ = sc.replace("localized_removal_", "evs_")
+        F[k_ + "_med_main"] = round(float(m1["median"]) * 100, 1); F[k_ + "_p90_main"] = round(float(m1["p90"]) * 100, 1)
+        F[k_ + "_med_second"] = round(float(m2["median"]) * 100, 1); F[k_ + "_p90_second"] = round(float(m2["p90"]) * 100, 1)
+        F[k_ + "_p90_lo100"] = round(float(sr["p90_p5"]) * 100, 1); F[k_ + "_p90_hi100"] = round(float(sr["p90_p95"]) * 100, 1)
+        for c_ in cc:
+            F[f"{k_}_p90_{c_}"] = round(float(cc[c_]["p90"]) * 100, 1)
+            F[f"{k_}_n_{c_}"] = int(cc[c_]["n_events"])
     (out / "tab_events.tex").write_text(wrap(
-        "tab:events", "Simulated localized removals: distribution across 300 events per radius.", "llrrrr",
-        ["Radius", "Outcome", "Median", "P25--P75", "P90", "Maximum"], rows,
-        note="SIMULATED counterfactual. Each event removes every eligible DC fast station within the radius of a randomly drawn station; the event is the unit of analysis. Outcomes cover tracts with baseline reach whose centers lie within the removal radius plus 26 km of the event center; a maximum of 100\\% means every such tract lost all reach in that event."),
+        "tab:events", "Simulated localized removals: share losing all reach across 300 events per radius, by draw of centers.", "lrrrrrrrr",
+        ["Radius", "Median", "P90", "Median, 2nd draw", "P90, 2nd draw", "P90, 100 events (5th--95th)", "P90, dense centers", "P90, intermediate", "P90, sparse"], rows,
+        note="SIMULATED counterfactual. Each event removes every eligible DC fast station within the radius of a randomly drawn station; the event is the unit of analysis. The first two columns are the main draw. The second draw uses new random centers. The range column resamples 100 of the 300 main events 500 times. The last three columns split the main draw by the density class of the tract nearest the center, with 202 dense, 67 intermediate and 31 sparse centers."),
         encoding="utf-8")
     bs = pd.read_csv(t / "supplementary_between_state_bootstrap.csv")
     a = bs[(bs.scenario == "dc_any") & (bs.threshold_km == 25.0)].iloc[0]
@@ -201,12 +231,16 @@ def main() -> int:
         F[f"road_{c}_road10"] = round(float(r["road_within_10km"]) * 100, 0)
         F[f"road_{c}_in_out25"] = round(float(r["straight_in_road_out_25km"]) * 100, 1)
         F[f"road_{c}_snap_m"] = round(float(r["snap_m_median"]), 0)
-        F[f"road_{c}_min_median"] = round(float(r["road_min_best3_median"]), 1)
+        F[f"road_{c}_min_median"] = round(float(r["road_min_bestk_median"]), 1)
+        F[f"road_{c}_best_is_nearest"] = round(float(r["share_best_is_straight_nearest"]) * 100, 0)
+        F[f"road_{c}_best_in_first3"] = round(float(r["share_best_within_first3"]) * 100, 0)
+        F[f"road_{c}_road3_25"] = round(float(r["road3_within_25km"]) * 100, 0)
+        F[f"road_{c}_road3_10"] = round(float(r["road3_within_10km"]) * 100, 0)
     (out / "tab_road.tex").write_text(wrap(
-        "tab:road", "Road-distance validation on a stratified tract sample: ratio of road to straight-line distance and agreement of the 25 km criterion.",
+        "tab:road", "Road-distance validation on a population-weighted tract sample: ratio of road to straight-line distance and agreement of the 25 km criterion.",
         "lrrrrrrr",
-        ["Class", "Tracts", "Median ratio (IQR)", "Above 1.3", "Straight 25 km", "Road 25 km", "Lost by road", "Snap (m)"], rows,
-        note="MODELED. Tracts are sampled at random within density proxy classes (200 each) and routed with OSRM on OpenStreetMap to their three straight-line-nearest eligible DC fast stations. The ratio is road distance divided by straight-line distance to the nearest station by straight line, and Above 1.3 is the share of tracts with a ratio over 1.3. Straight 25 km and Road 25 km are the shares of tracts within 25 km by each measure, and Lost by road is the share within 25 km by straight line but not by road. Road within 25 km uses the best of those three, so it can overstate road distance when another station is closer by road. Snap is the median distance from the tract center to the nearest road. Class values are unweighted over sampled tracts."),
+        ["Class", "Sampled", "Median ratio (IQR)", "Above 1.3", "Straight 25 km", "Road 25 km", "Lost by road", "Snap (m)"], rows,
+        note="MODELED. Tracts are drawn with probability proportional to population within each density proxy class (500 draws per class, with replacement) and routed with OSRM on OpenStreetMap to their eight straight-line-nearest eligible DC fast stations. The ratio is road distance divided by straight-line distance to the nearest station by straight line, and Above 1.3 is the share of tracts with a ratio over 1.3. Straight 25 km and Road 25 km are the shares of tracts within 25 km by each measure, and Lost by road is the share within 25 km by straight line but not by road. Road 25 km uses the best of the eight, so a station beyond the eight nearest by straight line could be closer by road but is not considered. Snap is the median distance from the tract center to the nearest road. Class values are unweighted over sampled tracts."),
         encoding="utf-8")
     for _, r in ra.iterrows():
         F[f"roadadj_{r['ratio_basis']}_{int(r['threshold_km_road'])}"] = round(float(r["pop_share_road_adjusted"]) * 100, 1)
@@ -216,6 +250,42 @@ def main() -> int:
         for k, m_ in enumerate(_re.findall(r"(\d+(?:\.\d+)?)\\%", tf.read_text(encoding="utf-8"))):
             F[f"tbl_{tf.stem}_{k}"] = float(m_)
             F[f"tbl_{tf.stem}_{k}_neg"] = -float(m_)
+    de = pd.read_csv(t / "road_direct_national_estimate.csv")
+    for _, r in de.iterrows():
+        k_ = f"roaddirect_{r['measure']}_{int(r['threshold_km'])}"
+        F[k_] = round(float(r["pop_share"]) * 100, 1)
+        if pd.notna(r["ci_lo"]):
+            F[k_ + "_lo"] = round(float(r["ci_lo"]) * 100, 1)
+            F[k_ + "_hi"] = round(float(r["ci_hi"]) * 100, 1)
+    F["roaddirect_n_routed"] = int(de["n_tracts_routed"].iloc[0])
+    sh = pd.read_csv(t / "road_adjustment_split_half.csv")
+    for _, r in sh.iterrows():
+        k_ = f"roadsplit_{int(r['threshold_km'])}"
+        F[k_ + "_mean"] = round(float(r["mean_error_pts"]), 1)
+        F[k_ + "_p5"] = round(float(r["p5_error_pts"]), 1)
+        F[k_ + "_p95"] = round(float(r["p95_error_pts"]), 1)
+        F[k_ + "_mae"] = round(float(r["mean_abs_error_pts"]), 1)
+    o = pd.read_csv(t / "osm_inventory_comparison.csv").iloc[0]
+    F["osm_elements"] = int(o["osm_dcfast_elements"]); F["osm_sites"] = int(o["osm_dcfast_sites_in_scope"])
+    F["osm_afdc_records"] = int(o["afdc_dcfast_records_all"])
+    F["osm_share_in_afdc"] = round(float(o["share_osm_sites_with_afdc_dcfast_record_within_250m"]) * 100, 1)
+    F["osm_share_in_afdc_elig"] = round(float(o["share_osm_sites_with_eligible_afdc_within_250m"]) * 100, 1)
+    F["osm_share_afdc_in_osm"] = round(float(o["share_afdc_records_with_osm_site_within_250m"]) * 100, 1)
+    F["osm_spearman"] = round(float(o["spearman_state_counts_osm_vs_afdc"]), 2)
+    F["osm_unmatched_added"] = int(o["n_unmatched_osm_sites_added"])
+    for t_ in (10, 25):
+        F[f"osm_cov{t_}_base"] = round(float(o[f"pop_share_within_{t_}km__afdc_eligible_baseline"]) * 100, 1)
+        F[f"osm_cov{t_}_plus"] = round(float(o[f"pop_share_within_{t_}km__plus_unmatched_osm_sites"]) * 100, 1)
+    ct = pd.read_csv(t / "road_candidate_test.csv")
+    F["cand_n_tracts"] = int(ct["n_origins"].sum())
+    F["cand_beyond8_max"] = round(float(ct["share_best_beyond_rank8"].max()) * 100, 1)
+    for _, r in ct.iterrows():
+        F[f"cand_{r['density_class']}_beyond3"] = round(float(r["share_best_beyond_rank3"]) * 100, 1)
+    rr = pd.read_csv(t / "road_sample_representation_summary.csv").iloc[0]
+    F["repr_spearman"] = round(float(rr["spearman_state_share"]), 2)
+    F["repr_max_gap_pts"] = round(float(rr["max_abs_share_gap_pts"]), 1)
+    F["repr_states_unsampled"] = int(rr["n_states_with_no_sampled_tract"])
+    F["road_n_units"] = int(rv["n_origins"].sum())
     F["python_version"] = 3.12
     F["lit_yu2025_dac_fewer_stations_pct"] = 64
     F["lit_hanig2025_federal_billion_usd"] = 7.5

@@ -19,6 +19,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<9", "ruff>=0.5"]
+figures = ["pyshp>=2.3"]
 # Deliberately NOT a dependency: torch. Deep models are gated (see models/spatiotemporal.py).
 
 [tool.setuptools.packages.find]

@@ -1,4 +1,4 @@
-density_class,n_origins,ratio_median,ratio_p25,ratio_p75,share_ratio_above_1p3,road_km_best3_median,road_min_best3_median,snap_m_median,straight_within_10km,road_within_10km,straight_in_road_out_10km,straight_within_25km,road_within_25km,straight_in_road_out_25km,evidence_class,is_synthetic_fixture
-dense,200,1.4415991171285958,1.292391354828612,1.7094015746443558,0.73,3.08435,5.3375,20.784750459999998,0.975,0.955,0.02,0.99,0.99,0.0,modeled,False
-intermediate,200,1.4174095331030998,1.24130230493072,1.6491370336365823,0.685,8.441500000000001,11.2,51.704380575,0.735,0.56,0.175,0.94,0.9,0.04,modeled,False
-sparse,200,1.3416565602832877,1.1995283958554313,1.5306809499626897,0.595,19.432699999999997,21.546666666666667,180.4843216,0.335,0.21,0.13,0.72,0.59,0.135,modeled,False
+density_class,n_origins,ratio_median,ratio_p25,ratio_p75,share_ratio_above_1p3,road_km_bestk_median,road_min_bestk_median,snap_m_median,share_best_is_straight_nearest,share_best_within_first3,straight_within_10km,road_within_10km,road3_within_10km,straight_in_road_out_10km,straight_within_25km,road_within_25km,road3_within_25km,straight_in_road_out_25km,evidence_class,is_synthetic_fixture
+dense,500,1.4448667195542488,1.295039484996279,1.6731852828145617,0.746,3.5958,5.9475,18.259042595,0.766,0.974,0.984,0.96,0.96,0.024,0.994,0.994,0.994,0.0,modeled,False
+intermediate,500,1.3983945304055223,1.2557548441782425,1.598361926789588,0.674,8.36965,11.0525,59.17146957,0.732,0.944,0.748,0.594,0.59,0.154,0.962,0.922,0.92,0.04,modeled,False
+sparse,500,1.3726948667341976,1.224291355752832,1.5867576981069158,0.627254509018036,20.431649999999998,22.735,165.6526485,0.704,0.95,0.336,0.212,0.212,0.124,0.758,0.622,0.618,0.136,modeled,False

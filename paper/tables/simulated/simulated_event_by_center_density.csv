@@ -1,0 +1,11 @@
+scenario_type,center_density_class,n_events,median,p90,max,evidence_class,is_synthetic_fixture,note
+localized_removal_r10km,dense,202,0.0,0.13751091150992525,1.0,simulated,False,counterfactual sensitivity of removal results; not observed outages
+localized_removal_r10km,intermediate,67,0.0,0.6730662412011686,1.0,simulated,False,counterfactual sensitivity of removal results; not observed outages
+localized_removal_r10km,sparse,31,0.0,0.4264614363357258,1.0,simulated,False,counterfactual sensitivity of removal results; not observed outages
+localized_removal_r25km,dense,202,0.0223546756758876,0.5033129545757354,1.0,simulated,False,counterfactual sensitivity of removal results; not observed outages
+localized_removal_r25km,intermediate,67,0.0786258929666783,0.5802938090955293,1.0,simulated,False,counterfactual sensitivity of removal results; not observed outages
+localized_removal_r25km,sparse,31,0.0832257150375483,1.0,1.0,simulated,False,counterfactual sensitivity of removal results; not observed outages
+localized_removal_r5km,dense,202,0.0,0.008855882121167055,1.0,simulated,False,counterfactual sensitivity of removal results; not observed outages
+localized_removal_r5km,intermediate,67,0.0,0.706467254860211,1.0,simulated,False,counterfactual sensitivity of removal results; not observed outages
+localized_removal_r5km,sparse,31,0.0,0.5111156854672705,0.8140893268039412,simulated,False,counterfactual sensitivity of removal results; not observed outages
+station_removal,intermediate,5,0.0040686418089388,0.00460976698660746,0.0048753862104595,simulated,False,counterfactual sensitivity of removal results; not observed outages

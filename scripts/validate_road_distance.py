@@ -1,8 +1,9 @@
 """Road-distance validation sample for the straight-line access proxy.
 
-Routes a seeded, density-stratified sample of tract population centers to their three straight-line-nearest
-eligible DC fast stations with the public OSRM demo server (OpenStreetMap data), and compares road distance with
-straight-line distance. This is a bounded VALIDATION SAMPLE, not a national road-network analysis: evidence class
+Routes a seeded sample of tract population centers to their k straight-line-nearest eligible DC fast stations
+with the public OSRM demo server (OpenStreetMap data), and compares road distance with straight-line distance.
+Design: within each density proxy class, tracts are drawn with probability proportional to population (with
+replacement), so each sampled unit stands for a resident and class shares are person-weighted. This is a bounded VALIDATION SAMPLE, not a national road-network analysis: evidence class
 is modeled. Raw responses are cached under data/interim/. Requests are rate-limited to be polite to the server.
 """
 
@@ -27,10 +28,11 @@ R_EARTH = 6371.0088
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--per-class", type=int, default=200)
-    ap.add_argument("--k", type=int, default=3)
-    ap.add_argument("--seed", type=int, default=20201222)
+    ap.add_argument("--per-class", type=int, default=500)
+    ap.add_argument("--k", type=int, default=8)
+    ap.add_argument("--seed", type=int, default=20261224)
     ap.add_argument("--sleep", type=float, default=1.2)
+    ap.add_argument("--out", default="road_validation_pairs.csv")
     a = ap.parse_args()
     root = repo_root()
     inv_p = root / "data" / "processed" / "station_inventory_snapshot.csv"
@@ -50,11 +52,12 @@ def main() -> int:
     tree = BallTree(np.radians(st[["latitude", "longitude"]].to_numpy()), metric="haversine")
     rng = np.random.default_rng(a.seed)
     sample = pd.concat(
-        [g.sample(n=min(a.per_class, len(g)), random_state=int(rng.integers(1 << 31)))
+        [g.sample(n=a.per_class, replace=True, weights=g["population"].astype(float),
+                  random_state=int(rng.integers(1 << 31)))
          for _, g in origins[origins[dcol].isin(["sparse", "intermediate", "dense"])].groupby(dcol)]
     ).reset_index(drop=True)
     d, idx = tree.query(np.radians(sample[[lat_o, lon_o]].to_numpy()), k=a.k)
-    cache_dir = root / "data" / "interim" / "osrm_cache"
+    cache_dir = root / "data" / "interim" / f"osrm_cache_k{a.k}"
     cache_dir.mkdir(parents=True, exist_ok=True)
     rows = []
     for i, r in sample.iterrows():
@@ -78,7 +81,7 @@ def main() -> int:
             dist = resp["distances"][0][n + 1] if ok else None
             dur = resp["durations"][0][n + 1] if ok else None
             snap = resp["sources"][0].get("distance") if ok else None
-            rows.append({"origin_id": oid, "density_class": r[dcol], "rank": n + 1,
+            rows.append({"sample_id": int(i), "origin_id": oid, "density_class": r[dcol], "population": float(r["population"]), "rank": n + 1,
                          "station_id": st.loc[j, "station_id"],
                          "straight_km": float(d[i][n] * R_EARTH),
                          "road_km": None if dist is None else dist / 1000.0,
@@ -88,7 +91,7 @@ def main() -> int:
         if (i + 1) % 50 == 0:
             print(f"{i + 1}/{len(sample)} origins", flush=True)
     pairs = pd.DataFrame(rows)
-    write_table(pairs, root / "paper" / "tables" / "road_validation_pairs.csv")
+    write_table(pairs, root / "paper" / "tables" / a.out)
     print("done", len(pairs), "pairs;", pairs["osrm_code"].value_counts().to_dict())
     return 0
 
