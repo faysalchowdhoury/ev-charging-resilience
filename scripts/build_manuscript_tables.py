@@ -16,11 +16,15 @@ def n(x):
     return f"{int(round(x)):,}".replace(",", "{,}")
 
 
+def xcols(c):
+    return c[0] + "".join({"r": "R", "c": "C", "l": "X"}.get(x, x) for x in c[1:])
+
+
 def wrap(label, caption, cols, header, rows, note=None):
-    out = ["\\begin{table}[htbp]", "\\centering", "\\small", f"\\caption{{{caption}}}", f"\\label{{{label}}}",
-           "\\resizebox{\\textwidth}{!}{%", f"\\begin{{tabular}}{{{cols}}}", "\\toprule", " & ".join(header) + " \\\\", "\\midrule"]
+    out = ["\\begin{table}[htbp]", "\\centering", "\\footnotesize", "\\setlength{\\tabcolsep}{4pt}", f"\\caption{{{caption}}}", f"\\label{{{label}}}",
+           f"\\begin{{tabularx}}{{\\textwidth}}{{{xcols(cols)}}}", "\\toprule", " & ".join(header) + " \\\\", "\\midrule"]
     out += [" & ".join(r) + " \\\\" for r in rows]
-    out += ["\\bottomrule", "\\end{tabular}}"]
+    out += ["\\bottomrule", "\\end{tabularx}"]
     if note:
         out += ["\\par\\vspace{3pt}\\parbox{\\textwidth}{\\footnotesize\\emph{Note.} " + note + "}"]
     out += ["\\end{table}"]
@@ -201,11 +205,17 @@ def main() -> int:
     (out / "tab_road.tex").write_text(wrap(
         "tab:road", "Road-distance validation on a stratified tract sample: ratio of road to straight-line distance and agreement of the 25 km criterion.",
         "lrrrrrrr",
-        ["Density class", "Tracts", "Road/straight median (IQR)", "Ratio above 1.3", "Straight within 25 km", "Road within 25 km", "Straight in, road out", "Snap (m)"], rows,
-        note="MODELED. Tracts are sampled at random within density proxy classes (200 each) and routed with OSRM on OpenStreetMap to their three straight-line-nearest eligible DC fast stations. The ratio uses the nearest station by straight line. Road within 25 km uses the best of those three, so it can overstate road distance when another station is closer by road. Snap is the median distance from the tract center to the nearest road. Class values are unweighted over sampled tracts."),
+        ["Class", "Tracts", "Median ratio (IQR)", "Above 1.3", "Straight 25 km", "Road 25 km", "Lost by road", "Snap (m)"], rows,
+        note="MODELED. Tracts are sampled at random within density proxy classes (200 each) and routed with OSRM on OpenStreetMap to their three straight-line-nearest eligible DC fast stations. The ratio is road distance divided by straight-line distance to the nearest station by straight line, and Above 1.3 is the share of tracts with a ratio over 1.3. Straight 25 km and Road 25 km are the shares of tracts within 25 km by each measure, and Lost by road is the share within 25 km by straight line but not by road. Road within 25 km uses the best of those three, so it can overstate road distance when another station is closer by road. Snap is the median distance from the tract center to the nearest road. Class values are unweighted over sampled tracts."),
         encoding="utf-8")
     for _, r in ra.iterrows():
         F[f"roadadj_{r['ratio_basis']}_{int(r['threshold_km_road'])}"] = round(float(r["pop_share_road_adjusted"]) * 100, 1)
+    # Table cells are rendered from result files; freeze each percentage so the evidence guard can trace it.
+    import re as _re
+    for tf in sorted((root / "paper" / "manuscript" / "tables").glob("tab_*.tex")):
+        for k, m_ in enumerate(_re.findall(r"(\d+(?:\.\d+)?)\\%", tf.read_text(encoding="utf-8"))):
+            F[f"tbl_{tf.stem}_{k}"] = float(m_)
+            F[f"tbl_{tf.stem}_{k}_neg"] = -float(m_)
     F["python_version"] = 3.12
     F["lit_yu2025_dac_fewer_stations_pct"] = 64
     F["lit_hanig2025_federal_billion_usd"] = 7.5

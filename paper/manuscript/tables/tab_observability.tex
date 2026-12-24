@@ -1,10 +1,10 @@
 \begin{table}[htbp]
 \centering
-\small
+\footnotesize
+\setlength{\tabcolsep}{4pt}
 \caption{Reported-inventory observability by network and charging class: record age, staleness and status T share.}
 \label{tab:observability}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lrrrr}
+\begin{tabularx}{\textwidth}{lRRRR}
 \toprule
 Group & Stations & Status T & Median age (d) & Not confirmed $>$365 d \\
 \midrule
@@ -29,6 +29,6 @@ Class: l2 & 74{,}864 & 1.4\% & 0 & 7.1\% \\
 Class: DC fast & 17{,}100 & 2.9\% & 1 & 3.9\% \\
 Class: Level 1 & 486 & 0.2\% & 12 & 24.9\% \\
 \bottomrule
-\end{tabular}}
+\end{tabularx}
 \par\vspace{3pt}\parbox{\textwidth}{\footnotesize\emph{Note.} Status T is temporarily unavailable on the snapshot date. Age is days from the last confirmation date to the snapshot. These describe reporting, not accuracy, uptime or operator quality. Networks with at least 500 stations shown; others are in the repository tables.}
 \end{table}

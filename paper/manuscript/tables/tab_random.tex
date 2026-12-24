@@ -1,10 +1,10 @@
 \begin{table}[htbp]
 \centering
-\small
+\footnotesize
+\setlength{\tabcolsep}{4pt}
 \caption{Simulated random removal of 10\% of DC fast stations: population share losing all 25 km reach, against the analytic expectation.}
 \label{tab:random}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lrrr}
+\begin{tabularx}{\textwidth}{lRRR}
 \toprule
 Stations within 25 km & Population & Simulated & Expected $0.1^k$ \\
 \midrule
@@ -14,6 +14,6 @@ Stations within 25 km & Population & Simulated & Expected $0.1^k$ \\
 10-19 & 247{,}507{,}425 & 0.00\% & 0.00\% \\
 20+ & 954{,}397{,}955 & 0.00\% & 0.00\% \\
 \bottomrule
-\end{tabular}}
+\end{tabularx}
 \par\vspace{3pt}\parbox{\textwidth}{\footnotesize\emph{Note.} SIMULATED counterfactual. The expectation is $p^k$ for removal probability $p=0.1$ and $k$ stations (lower bound of each bin shown for $k$ in the bin label). Five seeded replicates.}
 \end{table}

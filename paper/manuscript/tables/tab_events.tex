@@ -1,10 +1,10 @@
 \begin{table}[htbp]
 \centering
-\small
+\footnotesize
+\setlength{\tabcolsep}{4pt}
 \caption{Simulated localized removals: distribution across 300 events per radius.}
 \label{tab:events}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{llrrrr}
+\begin{tabularx}{\textwidth}{lXRRRR}
 \toprule
 Radius & Outcome & Median & P25--P75 & P90 & Maximum \\
 \midrule
@@ -15,6 +15,6 @@ Radius & Outcome & Median & P25--P75 & P90 & Maximum \\
 25 km & Share losing all reach & 3.3\% & 0.4\%--17.8\% & 57.9\% & 100.0\% \\
 25 km & Mean added distance (km) & 5.0 & 2.8--8.3 & 18.9 & 139.2 \\
 \bottomrule
-\end{tabular}}
+\end{tabularx}
 \par\vspace{3pt}\parbox{\textwidth}{\footnotesize\emph{Note.} SIMULATED counterfactual. Each event removes every eligible DC fast station within the radius of a randomly drawn station; the event is the unit of analysis. Outcomes cover tracts with baseline reach whose centers lie within the removal radius plus 26 km of the event center; a maximum of 100\% means every such tract lost all reach in that event.}
 \end{table}
