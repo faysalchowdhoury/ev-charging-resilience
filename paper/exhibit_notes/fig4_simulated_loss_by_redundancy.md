@@ -7,6 +7,6 @@
 **Generated from:**
 - `simulated_random_vs_independent_expectation.csv` sha256 `bfd2a5952e2ae82de49006f385b2676366561964d3818c8f842e7e706825ccec`
 
-**Generated (UTC):** 2026-12-24T06:47:08.409257+00:00
+**Generated (UTC):** 2026-12-24T07:01:56.733997+00:00
 
 AFDC snapshot retrieved 2026-12-23 (reported inventory); Census 2020 tract population centers.

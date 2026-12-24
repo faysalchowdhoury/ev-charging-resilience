@@ -42,7 +42,6 @@ def main() -> int:
     ax.axvline(10, color="#4C566A", lw=0.6, ls=":")
     ax.axvline(25, color="#4C566A", lw=0.6, ls=":")
     ax.legend(frameon=False, loc="lower right", fontsize=8, title="Density proxy class")
-    ax.set_title("Distance to nearest DC fast station by density proxy")
     save_figure(fig, "fig5_distance_ecdf_by_density", fd, nd,
                 caption="Population-weighted cumulative distribution of straight-line distance from tract population "
                         "centers to the nearest public, unrestricted, reported-operating DC fast station, by density "
@@ -62,7 +61,6 @@ def main() -> int:
     ax.set_xticks(x, [f"{r} km" for r in e["r"]])
     ax.set_xlabel("Removal radius around a randomly chosen station")
     ax.set_ylabel("Share of nearby population losing all reach")
-    ax.set_title("Spread across 300 simulated localized events per radius")
     ax.set_ylim(-0.04, 1.22)
     ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
     ax.legend(frameon=False, fontsize=7, loc="center left", bbox_to_anchor=(0.0, 0.55))

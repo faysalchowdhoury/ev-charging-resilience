@@ -7,6 +7,6 @@
 **Generated from:**
 - `observability_by_operator.csv` sha256 `066438c9ee47312c7b8a87aac361e28e3f1248d1a8ced7e496524b177d1abe1d`
 
-**Generated (UTC):** 2026-12-24T06:47:07.395324+00:00
+**Generated (UTC):** 2026-12-24T07:01:56.081727+00:00
 
 AFDC snapshot retrieved 2026-12-23 (reported inventory); Census 2020 tract population centers.

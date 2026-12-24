@@ -68,7 +68,6 @@ def main() -> int:
     ax.autoscale_view(); ax.set_aspect("equal"); ax.axis("off")
     cb = fig.colorbar(pc, ax=ax, shrink=0.6, pad=0.01)
     cb.set_label("Share of state population within 25 km")
-    ax.set_title("Potential DC fast charging access by state (Alaska and Hawaii repositioned)")
     save_figure(fig, "fig7_state_map_dc_fast_access", root / "paper" / "figures", root / "paper" / "exhibit_notes",
                 caption="Share of each state's 2020 population within 25 km straight-line of an eligible DC fast station (reported inventory, modeled "
                         "distance). Alaska and Hawaii are repositioned and rescaled for display and are not to scale. State boundaries: Census 2020 "

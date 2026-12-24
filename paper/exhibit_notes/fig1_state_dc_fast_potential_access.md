@@ -7,6 +7,6 @@
 **Generated from:**
 - `coverage_by_state.csv` sha256 `e6c46a77d8b2952711c3366a6a960ca12464b7ef0c0bcdebb4d65c32417426e3`
 
-**Generated (UTC):** 2026-12-24T06:47:05.206356+00:00
+**Generated (UTC):** 2026-12-24T07:01:54.624689+00:00
 
 AFDC snapshot retrieved 2026-12-23 (reported inventory); Census 2020 tract population centers.

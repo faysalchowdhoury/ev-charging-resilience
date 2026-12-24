@@ -21,10 +21,12 @@ Repository contributor: Faysal Chowdhoury. Repository authorship does not determ
 ## Licence and attribution notes
 AFDC data were obtained through the NLR Developer Network, whose terms allow use for any purpose, bar implying endorsement by DOE or NLR, and give no warranty (see `reports/source_audit/licence_review.md`). This work is not endorsed or certified by DOE, NLR or the U.S. Census Bureau. Raw data are not redistributed.
 
-## Manuscript (Journal of Transport Geography format)
-`paper/manuscript/main.tex` (Elsevier `elsarticle`, author-year) is built from the result tables: `scripts/build_manuscript_tables.py` writes the LaTeX tables and `results_frozen.json`; `scripts/render_figures.py`, `scripts/render_manuscript_figures.py` and `scripts/render_state_map.py` write the eight figures (the map also needs the Census 2020 20 m state boundary file in `data/raw/census_boundaries/`, source `https://www2.census.gov/geo/tiger/GENZ2020/shp/cb_2020_us_state_20m.zip`). Build with `latexmk -pdf main.tex` in `paper/manuscript/`.
+## Manuscript (Scientific Reports format)
+`paper/manuscript/main.tex` follows the Scientific Reports layout (Introduction, Methods, Results, Discussion, Conclusion; numeric citations). The target is judged on technical soundness, not novelty. Result tables and `results_frozen.json` come from `scripts/build_manuscript_tables.py`. Figures come from `scripts/render_figures.py`, `scripts/render_manuscript_figures.py`, `scripts/render_main_figures.py` and `scripts/render_state_map.py`; the map needs the Census 2020 20 m state boundary file in `data/raw/census_boundaries/` (`https://www2.census.gov/geo/tiger/GENZ2020/shp/cb_2020_us_state_20m.zip`). Supplementary material is `paper/manuscript/supplement.tex`. Build with `latexmk -pdf main.tex` in `paper/manuscript/`.
 
-Open items in the manuscript, all marked `[TODO]`: author affiliation, CRediT roles, competing interests, funding, the code repository URL, and confirmation of the generative-AI statement. The literature in `refs.bib` was checked only at title or abstract level; read the sources before submission. The related-work claims make no novelty claim beyond the gap described there.
+Road-distance validation (modeled evidence): `scripts/validate_road_distance.py` routes 600 sampled tracts to their three nearest eligible stations through the public OSRM demo server (responses cached under the ignored `data/interim/`), and `scripts/summarize_road_validation.py` writes the summary and road-adjusted sensitivity tables. The sample is a calibration check, not a full routed analysis.
+
+Open items before submission: author affiliation, contributions, competing interests, funding and repository URL are `[TODO]` placeholders. References were checked against Crossref and OpenAlex metadata and their abstracts were read; full texts were not.
 
 ## Scope and time
 - Geography: United States, all 50 states and DC, where actual source coverage supports it. Alaska and Hawaii only with verified coverage. Territories are separate.

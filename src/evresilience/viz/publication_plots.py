@@ -83,7 +83,6 @@ def bar_by_group(df: pd.DataFrame, x: str, y: str, *, ylabel: str, title: str,
     if xlabel:
         ax.set_xlabel(xlabel)
     ax.set_ylabel(ylabel)
-    ax.set_title(title)
     if simulated:
         mark_simulated(ax)
     return fig
@@ -95,7 +94,6 @@ def distribution(df: pd.DataFrame, col: str, *, xlabel: str, title: str, simulat
     ax.hist(df[col].dropna(), bins=20, color="#4C566A", edgecolor="#FFFFFF")
     ax.set_xlabel(xlabel)
     ax.set_ylabel("Count")
-    ax.set_title(title)
     if simulated:
         mark_simulated(ax)
     return fig
@@ -106,10 +104,9 @@ def barh_sorted(df: pd.DataFrame, label: str, value: str, *, xlabel: str, title:
     d = df.sort_values(value, ascending=True)
     if top:
         d = d.head(top)
-    fig, ax = plt.subplots(figsize=(4.5, max(3.0, 0.14 * len(d) + 0.8)))
+    fig, ax = plt.subplots(figsize=(4.5, max(3.0, 0.115 * len(d) + 0.8)))
     ax.barh(d[label].astype(str), d[value], color="#4C566A")
     ax.set_xlabel(xlabel)
-    ax.set_title(title)
     ax.tick_params(axis="y", labelsize=6)
     return fig
 
@@ -127,7 +124,6 @@ def interval_plot(df: pd.DataFrame, label: str, value: str, lo: str, hi: str, *,
                     label=None if k is None else str(k))
     ax.set_xticks(range(len(cats)), cats)
     ax.set_ylabel(ylabel)
-    ax.set_title(title)
     if hue is not None:
         ax.legend(frameon=False)
     return fig
@@ -151,6 +147,5 @@ def state_strip(states: pd.DataFrame, national: pd.DataFrame, *, group: str, val
                    label="national (population-weighted)" if i == 0 else None)
     ax.set_xticks(range(len(cats)), cats)
     ax.set_ylabel(ylabel)
-    ax.set_title(title)
     ax.legend(frameon=False, loc="lower left", fontsize=7)
     return fig

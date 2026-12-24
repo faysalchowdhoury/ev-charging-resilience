@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Road-distance validation on a stratified tract sample: ratio of road to straight-line distance and agreement of the 25 km criterion.}
+\label{tab:road}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+Density class & Tracts & Road/straight median (IQR) & Ratio above 1.3 & Straight within 25 km & Road within 25 km & Straight in, road out & Snap (m) \\
+\midrule
+dense & 200 & 1.44 (1.29--1.71) & 73\% & 99\% & 99\% & 0.0\% & 21 \\
+intermediate & 200 & 1.42 (1.24--1.65) & 68\% & 94\% & 90\% & 4.0\% & 52 \\
+sparse & 200 & 1.34 (1.20--1.53) & 60\% & 72\% & 59\% & 13.5\% & 180 \\
+\bottomrule
+\end{tabular}}
+\par\vspace{3pt}\parbox{\textwidth}{\footnotesize\emph{Note.} MODELED. Tracts are sampled at random within density proxy classes (200 each) and routed with OSRM on OpenStreetMap to their three straight-line-nearest eligible DC fast stations. The ratio uses the nearest station by straight line. Road within 25 km uses the best of those three, so it can overstate road distance when another station is closer by road. Snap is the median distance from the tract center to the nearest road. Class values are unweighted over sampled tracts.}
+\end{table}

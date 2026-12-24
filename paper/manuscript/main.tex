@@ -1,261 +1,175 @@
-\documentclass[preprint,12pt,authoryear]{elsarticle}
+\documentclass[11pt]{article}
 \usepackage[table]{xcolor}
-\usepackage{graphicx,booktabs,threeparttable,tabularx,colortbl,placeins,amsmath,siunitx}
+\usepackage{graphicx,booktabs,threeparttable,tabularx,colortbl,placeins,amsmath,siunitx,authblk}
+\usepackage[top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[switch]{lineno}
 \usepackage{url}
 \graphicspath{{../figures/}{../figures/simulated/}}
-\journal{Journal of Transport Geography}
+\setlength{\parskip}{0pt}\linespread{1.12}
+% preset: Scientific Reports | abstract <= 289 words | keywords 7-13 | numbered references
+\title{National access to public EV fast charging and the observability limits of its registry}
+\author[1]{Faysal Chowdhoury}
+\affil[1]{[TODO: affiliation to be supplied by the author]}
+\date{}
 \begin{document}
-\begin{frontmatter}
-\title{Observability-aware national assessment of public EV charging accessibility in the United States}
-\author[1]{Faysal Chowdhoury}\corref{cor1}
-\affiliation[1]{organization={[TODO: affiliation to be supplied by the author]}}
-\cortext[cor1]{Corresponding author}
+\linenumbers
+\maketitle
 \begin{abstract}
-National assessments of electric vehicle (EV) charging access usually treat a public station registry as current, complete and working. We present a reproducible design that tests this reading for the U.S. Alternative Fuels Data Center (AFDC) registry. A snapshot of 92,482 stations from 23 December 2026 is linked to 2020 Census tracts to compute distance-based potential accessibility for 331.4 million people. We also audit record freshness and simulate station removals. About 84\% of residents live within 10 km, and 95.5\% within 25 km, of a public DC fast station reported as available. That figure hides a large gap: at 25 km, 74.5\% of people in sparse tracts have such a station against 99.5\% in dense tracts, and state values range from 68.9\% to 100\%. Freshness differs by network: 43.0\% of non-networked records were last confirmed over a year before the snapshot, against 0.4\% for the largest network. Random removal of 10\% of stations leaves 10.7\% of people who rely on one nearby station without reach, close to the 10\% the design implies. Localized removals vary widely from event to event. The registry holds no port-status history, so we make no claim about uptime, failed sessions or recovery. Registry distance is best read as an upper bound on access, and open port-level status data would enable planners to assess reliability.
+National assessments of electric vehicle (EV) charging access usually treat a public station registry as current, complete and working. This study tests that reading for the US Alternative Fuels Data Center registry. It uses a snapshot of 92,482 stations from 23 December 2026 linked to 2020 Census tracts that hold 331.4 million people. We present distance-based access measures, a road-routing validation and an audit of record freshness. Station removals are simulated as well. By straight-line distance, 83.8\% of residents live within 10~km and 95.5\% within 25~km of a public DC fast station. Only 74.5\% of people in sparse tracts reach one within 25~km, against 99.5\% in dense tracts. Road routing for 600 sampled tracts gives a median road-to-straight ratio of 1.34 to 1.44, which lowers the national shares to about 77\% and 92\%. Record freshness varies by network: 43.0\% of records for non-networked stations were last confirmed over a year before the snapshot, against 0.4\% for the largest network. Simulated random removal matches the independent-failure expectation, and localized removals have a heavy-tailed spread. The registry holds no port-status history, so we make no claim about uptime. Open port-level status data would enable planners to assess reliability. Until then, registry distance is best read as an upper bound on access.
 \end{abstract}
-\begin{keyword}
-EV charging \sep accessibility \sep spatial inequality \sep data observability \sep network redundancy \sep AFDC \sep rural access \sep simulation
-\end{keyword}
-\end{frontmatter}
+\noindent\textbf{Keywords:} EV charging, accessibility, spatial inequality, data observability, network redundancy, AFDC, rural access, road routing, simulation
 
 \section{Introduction}
 \label{sec:introduction}
-Public charging is a condition for EV adoption by people who cannot charge at home, and its geography is now a matter of public investment. National planning, including federally funded corridor programs, leans on one public registry of stations. Studies of access, equity and network resilience then inherit the registry's properties, often without testing them. Three assumptions are common: that the registry is current, that a listed station is a usable one, and that national coverage figures describe access evenly across places and connector types.
+Public charging matters most for drivers who cannot charge at home, and its geography has become a matter of public investment. The United States has committed \$7.5 billion to charging infrastructure, including a program for fast charging along designated highways \citep{hanig2025}. Fast chargers on corridors face high capital costs and low initial utilization \citep{borlaug2026}, and drivers' public charging choices depend on many factors \citep{potoglou2023}. The lack of public charging is described as a barrier to adoption \citep{funke2019}. US adoption has been linked to charging infrastructure alongside incentives and demographics \citep{narassimhan2018,haidar2022}. Real-world usage data show the importance of fast chargers \citep{neaimeh2017}, and methods exist for locating them along national roads \citep{csiszr2020}. Planning for all of this leans on one public registry of stations.
 
-Earlier studies speak to parts of this problem, as Section~\ref{sec:related} describes, but none of them tests the registry itself. The registry itself warns against over-reading its entries. Stations in networks that report status through an interface move from temporarily unavailable to unavailable after six months, and then disappear from the public Station Locator \citep{afdc_release}. Each entry carries a station status code and a last-confirmed date, but no port-level status history \citep{afdc_fields}. Distance to a listed station therefore measures potential access, and nothing in the registry lets us observe whether a driver could have charged there.
+National studies of who can reach that infrastructure find uneven access. A consecutive-coverage metric shows where federally funded corridors leave gaps \citep{hanig2025}. Data on 121 million households show less access for lower-income groups \citep{lou2024}. User reviews, 470,142 in all, point to 64\% fewer public stations per capita in disadvantaged census tracts \citep{yu2025}. Regional work reports disparities across race and income in California \citep{hsu2021} and spatial disparities in station placement \citep{roy2022}. A study of the Sacramento region separates opportunities from burdens \citep{zhang2025}. Reviews and conceptual papers connect these findings to equity and justice theory \citep{varghese2024,hopkins2023,soltanimandolakani2024,malabanan2025}, and to US policy \citep{carlton2024}. Studies of station placement by land use \citep{carlton2022} take the station list as given.
 
-The paper makes three contributions, listed below, and it stays within what the registry can support.
+How accessibility is measured affects what such studies conclude. Cumulative measures count opportunities within a threshold. Gravity measures weight them by a decay function, and the two correlate closely in a Montreal comparison \citep{kapatsila2023,santanapalacios2022,deboosere2018}. Results can also change with the zoning system and the representative points used \citep{pereira2019,stpniak2017,qu2025}. Floating catchment methods have been applied to charging in Chinese cities \citep{chen2023,luo2025} and to other services \citep{bryant2019,blumenberg2023}, and these studies use travel times inside cities. Many access studies have replaced Euclidean distance with network travel distance or time \citep{delamater2012}. The choice of distance type, aggregation and measure can change the results \citep{apparicio2017,bhangdia2022}. A national study faces a different constraint, because routing every origin and destination pair is costly, although open road data \citep{boeing2025} and routing software \citep{huber2016} are available.
+
+Evidence on reliability comes from field tests and from users. Testing all open public DC fast charging stations with CCS connectors in nine Bay Area counties examined functionality and usability \citep{rempel2023}. Reviews show reliability signals that differ across communities \citep{yu2025}. Large usage datasets describe behaviour at stations, including differences between rural and urban settings \citep{jonas2023,jonas2025}. None of these describes the national registry itself. The registry warns against over-reading its entries. Stations in networks that report status through an interface move from temporarily unavailable to unavailable after six months and then leave the public locator \citep{afdc_release}. Each entry carries a status code and a last-confirmed date but no port-level status history \citep{afdc_fields}.
+
+Disruption studies use hazard exposure or network efficiency. Flood outages were modelled for Greater London \citep{raman2022} and for 43,162 assets in the United Kingdom \citep{wan2026}. Hazard and power-outage risk was examined for US charging sites \citep{bao2026}, and power outages were shown to deter adoption in China \citep{qiu2024}. Resilience of charging networks in twelve US states was assessed with node removal \citep{hamim2025}. Work on transit \citep{iliopoulou2025} and on infrastructure disruption burden \citep{clark2022} supplies redundancy and equity metrics, and optimisation studies model how drivers' tolerance for deviation shapes service \citep{arslan2019,rose2020}. Among the abstracts we read, none measures for the whole country how many people lose all reach after a removal, or how far the nearest remaining station moves.
+
+Here we assess public DC fast charging access across the country and the District of Columbia from a single registry snapshot, combined with 2020 Census tract population centers. The contributions of this paper are:
 \begin{itemize}
-\item National distance-based potential access to public DC fast charging is quantified by connector type, state and density proxy class, without attaching a sampling interval to a quantity computed for the complete study area.
-\item Registry observability is audited through record age, temporarily unavailable status, and missing fields, by network and charger class, kept separate from any statement about reliability.
-\item Simulated station-removal results are reported as counterfactual. The analysis shows that the random-removal gradient is largely implied by the design, and it treats localized removals one event at a time, including the added distance to the nearest remaining station.
+\item Distance-based potential access to public DC fast charging by connector type, jurisdiction and population density, reported without a sampling interval because the study area is complete.
+\item A road-routing validation on 600 stratified tracts that measures how far straight-line distance overstates access.
+\item An audit of how current the registry records are, by network and charger class, kept separate from any statement about reliability.
+\item Random and localized station-removal simulations, benchmarked against the independent-failure expectation and reported as counterfactual.
 \end{itemize}
-We do not estimate uptime, failed-session rates, congestion-adjusted travel time or observed recovery, because the data required for them were not available to us.
+Uptime, failed sessions and observed recovery lie outside what this registry can show.
 
-\section{Related work}
-\label{sec:related}
-\subsection{National access and equity}
-\citet{hanig2025} assess national coverage along road corridors at county level. They report that the remaining gaps are concentrated in rural counties. \citet{yu2025} use 470,142 user reviews to show that disadvantaged census tracts have 64\% fewer public stations per capita. Reviews and place-based studies of equity in charging infrastructure are available in \citet{ermagun2024}, \citet{carlton2024} and \citet{fingerman2021}. These studies concern where stations are and how drivers experience them. Among those we reviewed, none examines how current the station records themselves are, although we did not read every one in full.
-
-\subsection{Reliability and registry data}
-\citet{yu2025} also use the reviews to show that reliability problems reported by users differ across community types, which is evidence from drivers rather than from the registry. The registry's own documentation describes a station status code and a rule that moves long-unavailable stations out of public view \citep{afdc_fields,afdc_release}. What is missing is a description of how fresh or complete the registry's own records are across networks and charger classes. Without it, a reader cannot tell how much of any coverage figure rests on records untouched for a year.
-
-\subsection{Resilience of charging networks}
-\citet{hamim2025} assess the resilience of charging networks in twelve U.S. states using relative global efficiency under random and targeted node removal. They report higher resilience against random than against targeted removal. That design works on network efficiency within selected jurisdictions. We instead measure what a removal does to the population near a station, in terms of lost reach and added distance, for the whole country and separately from observed evidence.
-
-\subsection{Gap addressed here}
-Table~\ref{tab:related} shows that no earlier study we read combines national scope with an audit of registry freshness: among the three, reliability evidence comes only from user reviews and removal simulation covers only twelve states.
-
-\begin{table}[htbp]
-\centering
-\small
-\caption{Comparison of closest earlier studies on the capabilities this paper concerns.}
-\label{tab:related}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{lllll}
-\toprule
-Study & Spatial scope & Reliability evidence & Registry freshness audited & Removal simulation \\
-\midrule
-\citet{hanig2025} & National, county corridors & Not reported & Not reported & No \\
-\citet{yu2025} & National, tracts & User reviews & Not reported & No \\
-\citet{hamim2025} & Twelve states & Not reported & Not reported & Yes, node removal \\
-This paper & National, tracts & None (no port-status data) & Yes, by network and class & Yes, counterfactual \\
-\bottomrule
-\end{tabular}}
-\par\vspace{3pt}\parbox{\textwidth}{\footnotesize\emph{Note.} Entries for earlier studies come from their abstracts and bibliographic records. Not reported means the abstract does not state it, not that the full text lacks it.}
-\end{table}
-
-None of these studies reports how current the station records are. Nor does any of them separate, in one reproducible design, three things: potential proximity computed from inventory, the observability of the registry behind it, and counterfactual loss under station removal. This paper does so for the complete U.S. registry snapshot.
-
-\FloatBarrier
-
-\section{Methodology}
+\section{Methods}
 \label{sec:methodology}
 \subsection{Data and evidence classes}
-All steps run in Python 3.12 with pandas and scikit-learn on a single Windows workstation, and the code is described in the availability statement.
-Fig.~\ref{fig:pipeline} shows the pipeline: registry and census inputs pass through eligibility rules into potential accessibility, an observability audit and simulated removals, while the port-status branch that would support uptime stays empty. Its evidence classes run through every table in the paper.
-
+Stations come from one download of the AFDC electric station file for the United States, retrieved on 23 December 2026 through the public developer interface; the file has 92,482 rows. Population comes from the 2020 Census tract centers of population \citep{census_cenpop}, joined to 2020 Gazetteer land areas \citep{census_gaz}. Together they give 84,414 tracts and 331,449,281 residents across the country and the District of Columbia. Column names were checked against the published field documentation \citep{afdc_fields} and the downloaded headers before use, and file checksums are recorded in the repository manifests. The snapshot is cross-sectional rather than a 2020 inventory, and no time series is analyzed. Station data are administrative reports and are labelled \emph{reported}. Tract distances and road routes are labelled \emph{modeled} and removal results \emph{simulated}. Results of the three classes go to separate tables, and the code refuses to write counterfactual rows to observed or reported outputs. Figure~\ref{fig:arch} shows the pipeline. Registry and census inputs pass through eligibility rules into potential accessibility, a road validation, an observability audit and station removals. The port-status branch that would support uptime stays empty.
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.9\textwidth]{fig0_design_pipeline.pdf}
-\caption{Study pipeline with evidence classes; the port-status branch is absent, so uptime and reliability are not computed.}
-\label{fig:pipeline}
+\includegraphics[width=0.92\textwidth]{fig0_design_pipeline.pdf}
+\caption{Study pipeline with evidence classes; the port-status branch is absent, so uptime is not computed.}
+\label{fig:arch}
 \end{figure}
 
-Stations come from one download of the AFDC electric station file for the United States, retrieved on 23 December 2026 through the public developer interface; the file has 92,482 rows. Population comes from the 2020 Census tract centers of population \citep{census_cenpop}, joined to 2020 Gazetteer land areas \citep{census_gaz}, which give 84,414 tracts and 331,449,281 residents across the country and the District of Columbia. Column names were checked against the published field documentation \citep{afdc_fields} and the downloaded headers before use, and file checksums are recorded in the repository manifests. The snapshot is cross-sectional rather than a 2020 inventory, and no time series is analyzed. Station data are administrative reports and are labelled \emph{reported}. Tract distances are labelled \emph{modeled} and removal results \emph{simulated}. Results of the three classes go to separate tables, and the code refuses to write counterfactual rows to observed or reported outputs.
-
 \subsection{Station eligibility}
-A station counts toward a scenario only if it lies in the 50 states or DC and belongs to the charger class of the scenario. It must also carry the registry status code for available (E), be public and unrestricted, and have coordinates. Temporarily unavailable (T) and planned (P) stations are excluded in the baseline. Stations with unknown access are excluded rather than assumed open. We use four scenarios: DC fast with any connector, DC fast with a CCS connector, DC fast with a NACS connector, and Level~2 or DC fast. Table~\ref{tab:funnel} traces every exclusion from the snapshot to the DC fast set. Charger class is by far the largest restriction: 75,355 of the 92,455 in-scope records are not DC fast. Status removes 586 further DC fast stations and the access rule 410, so 16,104 of the 17,100 DC fast records (94.2\%) enter the coverage calculation.
-
-\input{tables/tab_funnel}
+A station counts toward a scenario only if it lies in the 50 states or DC and belongs to the charger class of the scenario. It must also carry the registry status code for available (E), be public and unrestricted, and have coordinates. Temporarily unavailable (T) and planned (P) stations are excluded in the baseline. Stations with unknown access are excluded rather than assumed open. We use four scenarios: DC fast with any connector, DC fast with a CCS connector, DC fast with a NACS connector, and Level~2 or DC fast. Charger class is by far the largest restriction: 75,355 of the 92,455 in-scope records are not DC fast. Status removes 586 further DC fast stations and the access rule 410. In all, 16,104 of the 17,100 DC fast records (94.2\%) enter the coverage calculation (Supplementary Table~S1).
 
 \subsection{Distance-based potential accessibility}
 For tract $i$ with population $p_i$ and straight-line distance $d_{i}$ from its population center to the nearest eligible station, we define $A_i(k)=\mathbf{1}[d_i\le k]$ and the national share
 \begin{equation}
 S(k)=\frac{\sum_i p_i\,A_i(k)}{\sum_i p_i},
 \end{equation}
-with $k=10$ and $25$~km, where $A_i(k)$ denotes whether tract $i$ has an eligible station within $k$ km and $p_i$ denotes its population. The term $d_i$ is the straight-line distance in km from its population center to the nearest such station. Within each state and each density proxy class we compute the same population-weighted share. Distances use a ball-tree haversine search \citep{pedregosa2011}. The measure ignores road geometry, congestion, queues and station functionality, so we call it \emph{distance-based potential accessibility} throughout. A tract center stands in for all residents of the tract.
+with $k=10$ and $25$~km, where $A_i(k)$ denotes whether tract $i$ has an eligible station within $k$ km and $p_i$ denotes its population. Within each state and each density proxy class we compute the same population-weighted share, and distances use a ball-tree haversine search \citep{pedregosa2011}. The measure ignores road geometry, congestion, queues and station functionality, so we call it \emph{distance-based potential accessibility} throughout. A tract center stands in for all residents of the tract.
 
 Density proxy classes use residents per square mile of land area: sparse below 100, intermediate from 100 to under 1,000, and dense at 1,000 or more. The classes are a proxy and are not the Census urban--rural classification. Tracts with no land area or no population are left unclassified and carry no weight.
+
+\subsection{Road-distance validation}
+Because straight-line distance ignores the road network, we validated it on a sample. We drew 200 tracts at random from each density proxy class (600 in all, fixed seed). For each, we found the three eligible DC fast stations nearest by straight line. Each route used the public OSRM server with OpenStreetMap data \citep{huber2016,boeing2025,boeing2021}. It returned a road distance and a driving time for all 1,800 pairs. The ratio of road to straight-line distance for the nearest station describes circuity. For the access criterion we took the shortest road distance among the three candidates. This can overstate road distance when a station outside the three is closer by road. We also recorded how far each tract center lies from the nearest road, because routing snaps it there. OpenStreetMap road quality varies by location \citep{brovelli2016,zhang2015}, and the routes reflect typical speeds rather than congestion. The sample is not population-weighted and is not a national road analysis. To carry the result to the national shares, we rescaled each tract's straight-line distance by the median or 75th-percentile ratio of its density class and recomputed $S(k)$. This is a modeled sensitivity calibrated on the sample, not a routed national estimate. Requests were limited to about one per second, and responses were cached.
 
 \subsection{Observability measures}
 For all in-scope stations we compute, by network, charger class and state, the share with status T and the days from the last-confirmed date to the snapshot. We also compute the share not confirmed in more than 365 days and the shares with missing port counts, connector type or exact geocode. These measures describe how the registry reports, not how stations perform. A short record age shows only that a record was touched recently; neither it nor a long age shows whether a station worked or failed.
 
-\FloatBarrier
-
-\section{Experimental setup}
-\label{sec:setup}
-\subsection{Datasets, baselines and parameters}
-The datasets are the AFDC snapshot and the Census 2020 tract files described above, and no other data enter the results. Each result is compared with an explicit baseline: the sensitivity analysis uses status E stations as its baseline, and the random-removal simulation is benchmarked against the analytic expectation $p^{k}$. The parameters are fixed in advance and written to the configuration files. They are distance thresholds of 10 and 25~km, a removal probability of 0.10 with five seeded replicates, removal radii of 5, 10 and 25~km, and 300 localized events per radius. No model is trained, so there are no hyperparameters to tune.
-
 \subsection{Simulated removals}
-We simulate two kinds of removal on the DC fast set, and label every output as simulated. In the random scenario, 10\% of stations are removed independently, with five seeded replicates. Under the localized scenario, all eligible stations within a radius of 5, 10 or 25~km of a randomly drawn station are removed, for 300 draws per radius. For each tract in the event area that had a station within 25~km before removal, we record whether it lost all reach within 25~km and the added distance to its nearest remaining station. Random-scenario tracts are binned by how many stations lay within 25~km before removal. If each station is removed independently with probability $p$, a tract with $k$ stations loses all reach with probability $p^{k}$, and we compare the simulation with that value. For localized removals the event is the unit of analysis, so pooled bins are not interpreted. Tracts from one event are strongly dependent, and a few large events can dominate a bin.
+We simulate two kinds of removal on the DC fast set and label every output as simulated. In the random scenario, 10\% of stations are removed independently, with five seeded replicates. Under the localized scenario, all eligible stations within a radius of 5, 10 or 25~km of a randomly drawn station are removed, for 300 draws per radius. For each tract in the event area that had a station within 25~km before removal, we record whether it lost all reach within 25~km and the added distance to its nearest remaining station. Random-scenario tracts are binned by how many stations lay within 25~km before removal. If each station is removed independently with probability $p$, a tract with $k$ stations loses all reach with probability $p^{k}$, and we compare the simulation with that value. For localized removals the event is the unit of analysis, so pooled bins are not interpreted. Tracts from one event are strongly dependent, and a few large events can dominate a bin.
 
 \subsection{Sensitivity, ablation and uncertainty}
-We relax the eligibility rules one at a time as an ablation, recomputing coverage when status T stations are included and when stations with approximate geocodes are excluded. The study area is complete, covering every jurisdiction, so the national share is reported as a descriptive quantity with the spread across jurisdictions beside it. As a supplementary check only, we report a percentile bootstrap over the 51 jurisdictions; it assumes a hypothetical population of jurisdictions and is not a sampling interval for the national share.
+We relax the eligibility rules one at a time as an ablation, recomputing coverage when status T stations are included and when stations with approximate geocodes are excluded. The study area is complete, covering every jurisdiction, so the national share is reported as a descriptive quantity with the spread across jurisdictions beside it. As a supplementary check only, we report a percentile bootstrap over the 51 jurisdictions. It assumes a hypothetical population of jurisdictions and is not a sampling interval for the national share. No model is trained, so there are no hyperparameters to tune.
 
-\subsection{Implementation}
-All analysis is written in Python with pandas, NumPy and scikit-learn, and every simulation uses a fixed seed so that a rebuild from the same inputs reproduces every table byte for byte. The pipeline refuses to compute availability or reliability when port-level inputs are absent. An automated test suite checks schema contracts, the separation of simulated from reported outputs, and the metric bounds. Code, result tables and checksums are described in the data and code availability statement.
+\subsection{Implementation and reproducibility}
+All analysis is written in Python with pandas, NumPy and scikit-learn. Every simulation and sample uses a fixed seed, so a rebuild from the same inputs reproduces every table byte for byte. The pipeline refuses to compute availability or reliability when port-level inputs are absent. An automated test suite checks schema contracts, the separation of simulated from reported outputs, and the metric bounds.
 
 \FloatBarrier
-
 \section{Results}
-\label{sec:results}
 \subsection{National potential access and state variation}
-Table~\ref{tab:national} shows that 83.8\% of residents (277,749,910 of 331,449,281) live within 10~km of an eligible DC fast station and 95.5\% within 25~km. Restricting to stations with a CCS connector lowers these shares to 81.9\% and 94.7\%, and restricting to NACS lowers them to 73.4\% and 89.9\%. Including Level~2 stations raises them to 89.8\% and 97.9\%. State values differ much more than the national numbers suggest. At 25~km the DC fast share runs from 68.9\% in Montana to 100\% in Connecticut, with a state median of 94.7\%. The lowest state at 10~km is Mississippi, at 49.5\%. Fig.~\ref{fig:map} maps the 25~km shares, and Fig.~\ref{fig:states} ranks the jurisdictions on DC fast access. Connecticut, Delaware and the District of Columbia reach 100\% at 25~km. Montana, North Dakota, Arkansas, Mississippi and South Dakota are the lowest, between 68.9\% and 74.1\%, so the ranking spans more than 30 percentage points. They fall in two groups: Montana, North Dakota and South Dakota in the northern plains, and Arkansas and Mississippi along the lower Mississippi River.
-
+Table~\ref{tab:national} shows that 83.8\% of residents (277,749,910 of 331,449,281) live within 10~km of an eligible DC fast station and 95.5\% within 25~km. Restricting to stations with a CCS connector lowers these shares to 81.9\% and 94.7\%, and restricting to NACS lowers them to 73.4\% and 89.9\%. Including Level~2 stations raises them to 89.8\% and 97.9\%, but values by jurisdiction differ much more than the national numbers suggest. At 25~km the DC fast share runs from 68.9\% in Montana to 100\% in Connecticut, with a state median of 94.7\%. Half of the jurisdictions lie between 87.4\% and 98.2\%. The lowest at 10~km is Mississippi, at 49.5\%, and Fig.~\ref{fig:map} maps the 25~km shares while Fig.~\ref{fig:ineq}b shows their spread for each station set. Connecticut, Delaware and the District of Columbia reach 100\% at 25~km. Montana, North Dakota, Arkansas, Mississippi and South Dakota are the lowest, between 68.9\% and 74.1\%, so the ranking spans more than 30 percentage points. They fall in two groups: Montana, North Dakota and South Dakota in the northern plains, and Arkansas and Mississippi along the lower Mississippi River (Supplementary Fig.~S1 ranks all jurisdictions). A between-state bootstrap of the national 25~km DC fast share gives 93.6\% to 96.9\%. We report it only as a measure of how much the national figure depends on which jurisdictions are present. It is not a confidence interval, because the jurisdictions are the whole study area.
 \input{tables/tab_national}
-
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.9\textwidth]{fig7_state_map_dc_fast_access.pdf}
+\includegraphics[width=0.92\textwidth]{fig7_state_map_dc_fast_access.pdf}
 \caption{Map of state population share within 25 km of an eligible DC fast station; Alaska and Hawaii are repositioned and not to scale.}
 \label{fig:map}
 \end{figure}
-\FloatBarrier
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.7\textwidth,height=0.72\textheight,keepaspectratio]{fig1_state_dc_fast_potential_access.pdf}
-\caption{Share of state population within 25 km of an eligible DC fast station, 50 states and DC (reported inventory, modeled distance).}
-\label{fig:states}
-\end{figure}
-\FloatBarrier
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.78\textwidth]{fig2_state_variation_potential_access.pdf}
-\caption{State shares within 25 km by station set; bars mark state medians and diamonds national shares, with no interval drawn.}
-\label{fig:strip}
-\end{figure}
-\FloatBarrier
-
-Fig.~\ref{fig:strip} shows how widely the state values spread for each scenario, and the middle half of states for DC fast stations of any connector lies between 87.4\% and 98.2\% at 25~km. The national share of 95.5\% sits a little above the state median of 94.7\%, and for NACS stations the lowest state is Arkansas at 54.8\%. A between-state bootstrap of the national 25~km DC fast share gives 93.6\% to 96.9\%. We report it only as a measure of how much the national figure depends on which jurisdictions are present. It is not a confidence interval, because the jurisdictions are the whole study area.
 
 \subsection{Density and connector gaps}
-Table~\ref{tab:density} and Fig.~\ref{fig:ecdf} show that the national share conceals a gap by density. Within 25~km of an eligible DC fast station live 99.5\% of people in dense tracts, 95.2\% in intermediate tracts and 74.5\% in sparse tracts. Sparse and dense tracts therefore differ by about 25 percentage points. At 10~km the shares are 97.6\%, 73.9\% and 27.2\%. The population-weighted median distance to the nearest station is 2.3~km in dense tracts and 15.8~km in sparse tracts. Sparse tracts hold 40,903,781 residents, and the connector gap compounds the problem for them, since their 25~km share is only 52.0\% for NACS stations in the density table for that scenario.
-
+Table~\ref{tab:density} and Fig.~\ref{fig:ineq}a show that the national share conceals a gap by density. Within 25~km of an eligible DC fast station live 99.5\% of people in dense tracts, 95.2\% in intermediate tracts and 74.5\% in sparse tracts. Sparse and dense tracts therefore differ by about 25 percentage points. At 10~km the shares are 97.6\%, 73.9\% and 27.2\%, and the population-weighted median distance to the nearest station is 2.3~km in dense tracts and 15.8~km in sparse tracts. Sparse tracts hold 40,903,781 residents, and the connector gap compounds the problem for them, since their 25~km share is only 52.0\% for NACS stations.
 \input{tables/tab_density}
-
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.78\textwidth]{fig5_distance_ecdf_by_density.pdf}
-\caption{Population-weighted distribution of straight-line distance to the nearest eligible DC fast station, by density proxy class.}
-\label{fig:ecdf}
+\includegraphics[width=\textwidth]{fig_main2_inequality.pdf}
+\caption{Potential access to public DC fast charging. (a) Distance to the nearest eligible station by density proxy class; (b) state shares within 25 km by station set, with medians and national values.}
+\label{fig:ineq}
 \end{figure}
-\FloatBarrier
+
+\subsection{Road-distance validation}
+Table~\ref{tab:road} shows that road distance exceeds straight-line distance in every density class, and Fig.~\ref{fig:road} plots the sampled pairs and the ratios by class. The median ratio of road to straight-line distance is 1.44 in dense tracts, 1.42 in intermediate tracts and 1.34 in sparse tracts. Tracts above the 1.3 factor assumed in our travel-time proxy make up 73\%, 68\% and 60\% of each class. Circuity is highest in dense tracts, where 99\% of sampled tracts also meet the 25~km criterion by either measure. Agreement is weaker elsewhere: in intermediate tracts 94\% meet it by straight line and 90\% by road, and in sparse tracts 72\% by straight line against 59\% by road. The criterion is met by straight line but not by road in 13.5\% of sparse tracts. At 10~km the shares fall from 98\% to 96\% in dense tracts, from 74\% to 56\% in intermediate tracts and from 34\% to 21\% in sparse tracts. The median driving time to the best of the three candidate stations is 5.3, 11.2 and 21.5 minutes by class. Snapping is small relative to the distances involved: the tract center lies a median 21, 52 and 180 m from the nearest road. Rescaling each tract's distance by its class median ratio lowers the national share from 83.8\% to 77.2\% within 10~km and from 95.5\% to 92.3\% within 25~km. With the 75th-percentile ratio the shares are 73.2\% and 90.4\%.
+\input{tables/tab_road}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_main4_road_validation.pdf}
+\caption{Road versus straight-line distance for a stratified tract sample. (a) Distance to the nearest eligible DC fast station; the dashed line is the assumed 1.3 factor. (b) Road-to-straight ratio by density proxy class.}
+\label{fig:road}
+\end{figure}
 
 \subsection{Registry observability}
-Table~\ref{tab:observability} gives record freshness and status by network and charger class. Freshness varies by network more than by charger class. Among stations of non-networked providers, 43.0\% had not been confirmed in the year before the snapshot and the median record age was 344 days. The largest network (50,419 stations) shows 0.4\% and a median of 0 days. One other network with more than 500 stations (SWTCH) also has a median age of 344 days. The two Tesla networks have medians of 118 and 188 days and 13.0\% and 0.0\% of records older than a year (Fig.~\ref{fig:stale}). Fig.~\ref{fig:stale} ranks the networks by the share of records older than a year, and the oldest records are concentrated in non-networked stations, SWTCH and the residual group of smaller networks. By class, 3.9\% of the 17,100 DC fast records and 7.1\% of the 74,864 Level~2 records were not confirmed in 365 days. The share of stations with status T was 2.9\% for DC fast; among networks it ranges from 0.0\% to 13.9\% (EV Connect). These T shares describe a single date and are not outage rates. A station in a network that reports by interface leaves the Station Locator after six months as T \citep{afdc_release}, so long outages may be missing from them. The registry contains no port-status time series that could turn these shares into availability.
-
+Table~\ref{tab:observability} gives record freshness and status by network and charger class. Freshness varies by network more than by charger class: among stations of non-networked providers, 43.0\% had not been confirmed in the year before the snapshot and the median record age was 344 days. The largest network (50,419 stations) shows 0.4\% and a median of 0 days. One other network with more than 500 stations (SWTCH) also has a median age of 344 days. The two Tesla networks have medians of 118 and 188 days and 13.0\% and 0.0\% of records older than a year. Fig.~\ref{fig:stale} ranks the networks by the share of records older than a year. The oldest records are concentrated in non-networked stations, SWTCH and the residual group of smaller networks. By class, 3.9\% of the 17,100 DC fast records and 7.1\% of the 74,864 Level~2 records were not confirmed in 365 days. The share of stations with status T was 2.9\% for DC fast; among networks it ranges from 0.0\% to 13.9\% (EV Connect). These T shares describe a single date and are not outage rates. A station in a network that reports by interface leaves the Station Locator after six months as T \citep{afdc_release}, so long outages may be missing from them. The registry contains no port-status time series that could turn these shares into availability.
 \input{tables/tab_observability}
-
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.78\textwidth]{fig3_inventory_staleness_by_operator.pdf}
 \caption{Share of records not re-confirmed in 365 days, for networks with at least 500 stations; this is record age, not quality.}
 \label{fig:stale}
 \end{figure}
-\FloatBarrier
 
-\subsection{Sensitivity and ablation of eligibility rules}
-Table~\ref{tab:sensitivity} shows that this sensitivity analysis leaves the headline stable when each rule is relaxed in turn under the status and geocode rules we tested. Including 485 status T stations raises 25~km coverage from 95.50\% to 95.68\%. Dropping approximate geocodes changes the 10~km figure by 0.01 percentage points and the 25~km figure not at all.
+\subsection{Ablation of eligibility rules}
+In an ablation study, relaxing each eligibility rule in turn leaves the headline stable, with the baseline of status E stations as reference (Supplementary Table~S2). Including 485 status T stations raises 25~km coverage from 95.50\% to 95.68\%. Dropping approximate geocodes changes the 10~km figure by 0.01 percentage points and the 25~km figure not at all. The travel-distance assumption matters far more than either rule, as the previous subsection shows.
 
-\input{tables/tab_sensitivity}
+\subsection{Simulated station removal}
+Figure~\ref{fig:sim} shows both simulations: panel a benchmarks random removal against the analytic baseline, and panel b gives the spread of localized events. Among people whose only station within 25~km is removed, 10.7\% lose all reach after random removal of 10\% of stations, against 10.0\% expected from independent removal (Supplementary Table~S3). For tracts with two to four stations the simulated share is 0.5\% against 0.41\% expected, and for five or more it is zero at the rounding used. The gradient follows from the removal rule, so it demonstrates the arithmetic of redundancy under independence. It is not an empirical estimate of how US charging networks fail.
 
-\subsection{Simulated random removal}
-Table~\ref{tab:random} and Fig.~\ref{fig:random} benchmark the result of removing 10\% of eligible stations at random against the analytic baseline. Among people whose only station within 25~km is removed, 10.7\% lose all reach, against 10.0\% expected from independent removal. For tracts with two to four stations the simulated share is 0.5\% against 0.41\% expected, and for five or more it is zero at the rounding used. The gradient follows from the removal rule, so it demonstrates the arithmetic of redundancy under independence. It is not an empirical estimate of how U.S. charging networks fail.
-
-\input{tables/tab_random}
-
+Localized removals give a different picture (Supplementary Table~S4). Most of the 300 events per radius have little effect on the share losing all reach: the median is zero at 5 and 10~km, and 3.3\% at 25~km. The upper tail is heavy, with 90th percentiles of 13.1\%, 37.3\% and 57.9\% at 5, 10 and 25~km. At least one event at each radius left all of the nearby population without reach. A second consequence is the added distance to the nearest remaining station. At 25~km the median event adds 5.0~km on average, and at the 90th percentile 18.9~km. The largest value, 139.2~km, is identical at all three radii. Pooled redundancy bins from these events are not monotone. The 25~km bin for tracts with 10 to 19 stations was dominated by a few events, which is why the event is the unit of analysis. These removals are random draws and are exploratory.
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.78\textwidth]{fig4_simulated_loss_by_redundancy.pdf}
-\caption{SIMULATED: share losing all 25 km reach after random 10\% removal, by baseline stations nearby; markers show the expectation $0.1^k$.}
-\label{fig:random}
-\end{figure}
-\FloatBarrier
-
-\subsection{Simulated localized removal}
-Table~\ref{tab:events} and Fig.~\ref{fig:events} summarize 300 events per radius. Most events have little effect on the share losing all reach: the median is zero at 5 and 10~km, and 3.3\% at 25~km. The upper tail is heavy, with 90th percentiles of 13.1\%, 37.3\% and 57.9\% at 5, 10 and 25~km. At least one event at each radius left all of the nearby population without reach. A second consequence is the added distance to the nearest remaining station. At 25~km the median event adds 5.0~km on average, and at the 90th percentile 18.9~km; the largest value, 139.2~km, is identical at all three radii. Pooled redundancy bins from these events are not monotone. The 25~km bin for tracts with 10 to 19 stations was dominated by a few events, which is why the event is the unit of analysis here. These removals are random draws and are exploratory, so we draw no general statement about network resilience from them.
-
-\input{tables/tab_events}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.78\textwidth]{fig6_simulated_localized_event_spread.pdf}
-\caption{SIMULATED: spread across 300 localized removal events per radius of the share of nearby population losing all reach.}
-\label{fig:events}
+\includegraphics[width=\textwidth]{fig_main5_simulation.pdf}
+\caption{SIMULATED counterfactuals. (a) Population share losing all 25 km reach after random removal of 10\% of stations, by baseline stations nearby; markers are the analytic expectation. (b) Spread across 300 localized removal events per radius.}
+\label{fig:sim}
 \end{figure}
 \FloatBarrier
 
 \section{Discussion}
-\label{sec:discussion}
-\subsection{What the results say}
-The national result is encouraging and also misleading. A national share of 95.5\% within 25~km reads as near-complete coverage, yet one in four residents of sparse tracts lies beyond that distance. About half of the people in the lowest-ranked state at 10~km (Mississippi) live farther than that. Geometry explains the pattern: stations cluster where people do, so any national average is dominated by the dense majority. Connector choice follows the same pattern with an added layer. NACS stations are fewer than CCS stations in the eligible set (5,627 against 12,864), and the NACS share within 25~km in sparse tracts is 52.0\%. A driver with a single connector type therefore faces a different network from the one the headline describes.
+National coverage in the registry looks high and conceals large differences. A share of 95.5\% within 25~km reads as near-complete coverage, yet one in four residents of sparse tracts lies beyond that distance by straight line. About half of the people in the lowest-ranked state at 10~km (Mississippi) live farther than that. Geometry explains the pattern: stations cluster where people do, so any national average is dominated by the dense majority. This agrees with national work showing that access is uneven across income and community type \citep{lou2024,yu2025} and that corridor gaps concentrate in some counties \citep{hanig2025}. Connector choice adds a layer. NACS stations are fewer than CCS stations in the eligible set (5,627 against 12,864), and the NACS share within 25~km in sparse tracts is 52.0\%. A driver with a single connector type therefore faces a different network from the one the headline describes.
 
-The observability result is a statement about the data rather than about stations. Records vary in how recently they were confirmed, and the variation is structured by network. A coverage figure computed from the registry therefore draws on information of very different age in different places. Because freshness is not accuracy, we do not rank networks by quality. A June 2025 rule for stations that remain temporarily unavailable \citep{afdc_release} also means the T share understates long outages in some networks.
+The road validation shows that the straight-line proxy is optimistic, and by an amount that varies with place. Network and Euclidean distance are known to differ in health access studies \citep{delamater2012,apparicio2017}. Our sample shows the same for charging, since the median ratio exceeds the 1.3 factor assumed in the travel-time proxy in every class. The ratio is lowest in sparse tracts, yet the shortfall matters most there, because distances are already near the threshold. Nearly a fifth of sparse tracts that meet the 25~km criterion by straight line do not meet it by road. Rescaling lowers the national 25~km share by about three points and the 10~km share by about six. We treat these as modeled approximations. They rely on the best of three candidate stations, on free-flow routing and on road data of uneven quality, and they were calibrated on a sample of 600 tracts. A full routed analysis, ideally with observed speeds, would replace them.
 
-Simulation shows where redundancy matters under stated assumptions. Under independent removal a second nearby station cuts the chance of losing all reach by an order of magnitude, which is a property of the removal rule. Localized events add something the random scenario cannot. When a cluster of stations is removed together, some areas lose all reach and others see long added distances. An area with several stations can still lose them together, which is why correlated disruption deserves separate treatment from random failure.
+The observability result is a statement about the data rather than about stations. Records vary in how recently they were confirmed, and the variation is structured by network. A coverage figure computed from the registry therefore draws on information of very different age in different places. Because freshness is not correctness, we do not rank networks by quality. Field tests of functionality \citep{rempel2023} and reliability signals from user reviews \citep{yu2025} measure something the registry does not, which is whether a listed charger worked. A June 2025 rule for stations that remain temporarily unavailable \citep{afdc_release} also means the T share understates long outages in some networks.
 
-\subsection{Implications}
+Simulation shows where redundancy matters under stated assumptions. Under independent removal a second nearby station cuts the chance of losing all reach by an order of magnitude, which is a property of the removal rule. Localized events add something the random scenario cannot. When a cluster of stations is removed together, some areas lose all reach and others see long added distances. This is the kind of correlated disruption that flood and outage studies describe \citep{raman2022,bao2026,wan2026}, which is why it deserves separate treatment from random failure. Our events are random draws and are not calibrated to any hazard.
+
 For planners, distance to a listed station should be read as an upper bound on access. Registry-based screening of coverage gaps leans most heavily on individual records where stations are few, because each one carries more of the access. We did not test whether records are older in such places. For data policy, the most valuable addition is open port-level status with a defined eligible-time denominator, which would make operational availability measurable. The analysis code already refuses to compute availability or reliability without such inputs.
 
-\subsection{Limitations and threats to validity}
-Several limitations bear directly on how far the conclusions can be pushed. They cover generalization, bias and confounds as well as measurement.
-\begin{itemize}
-\item \emph{Distance, not travel time:} straight-line distance understates travel in places with sparse road networks or terrain barriers, so sparse-tract access is probably overstated. A routable road network or probe-speed data would replace this proxy.
-\item \emph{Mismatched dates:} stations are from December 2026 and population is from the 2020 Census. Population change since 2020 is not modeled, and the snapshot is not a 2020 inventory.
-\item \emph{Registry completeness:} the registry is administrative and may omit stations or lag in adding them. We did not compare it with an independent inventory, so national totals may be under- or over-counted by unknown amounts.
-\item \emph{Density proxy:} results by class may differ under the Census urban--rural classification, which we did not use.
-\item \emph{Status as a snapshot:} a status of E means the registry lists a station as available on one date. It is not uptime, and our results say nothing about whether a driver could charge.
-\item \emph{Simulation design:} random removal assumes independent failure at a single rate. Localized removal uses 300 random station-centered draws per radius. Neither is calibrated to observed disruptions, and county grid outages and weather were not used.
-\item \emph{Literature coverage:} our review of earlier work was limited to the sources cited. We therefore make no claim of novelty beyond the gap described in Section~\ref{sec:related}.
-\item \emph{Port counts:} missing port counts may mean none or not reported. Totals of ports may therefore be undercounted.
-\end{itemize}
+Threats to validity bear on how far the conclusions can be pushed, and they cover generalisation, bias and confounds as well as measurement. Distance is a proxy for travel time, and even the road sample ignores congestion. Stations are from December 2026 and population is from the 2020 Census. Population change since 2020 is not modeled, and the snapshot is not a 2020 inventory. The registry is administrative and may omit stations or lag in adding them, and we did not compare it with an independent inventory. Missing port counts may mean none or not reported, so port totals may be undercounted. Results by class may change under the Census urban--rural classification, which we did not use. A status of E means the registry lists a station as available on one date; it is not uptime. Both simulations assume independent or randomly placed removals and are not calibrated to observed disruptions. County grid outages and weather were not used. Finally, our review of earlier work was limited to the sources cited, and we read their abstracts rather than full texts. No claim of novelty is made beyond the gap described in the Introduction.
 
 \section{Conclusion}
-\label{sec:conclusion}
-We set out to show how much of national EV charging access can be established from a public registry alone, and what the registry cannot tell us. Four findings answer that question. First, potential access is high nationally, with 83.8\% of residents within 10~km and 95.5\% within 25~km of an eligible DC fast station. It is unevenly distributed, though: only 74.5\% of residents of sparse tracts reach one within 25~km, the lowest state is at 68.9\%, and access is lower again for NACS connectors. Second, the registry is not uniformly current. Record freshness depends strongly on the network, from 0.4\% of records older than a year for the largest network to 43.0\% for non-networked stations, and it says nothing about whether stations work. Third, simulated random removal reproduces the arithmetic of independent failure. Localized removal produces a wide, heavy-tailed spread of lost reach and added distance, so single pooled estimates of resilience would mislead. Fourth, the registry has no port-status history. Uptime, failed-session rates and observed recovery therefore cannot be assessed from it, and we make no claim about them.
+We set out to show how much of national EV charging access can be established from a public registry, and what the registry cannot tell us. Potential access is high nationally, with 83.8\% of residents within 10~km and 95.5\% within 25~km of an eligible DC fast station by straight line. It is unevenly distributed: only 74.5\% of residents of sparse tracts reach one within 25~km, the lowest state is at 68.9\%, and access is lower again for NACS connectors. A road-routing sample shows that straight-line distance overstates access, lowering the national shares to about 77\% and 92\% after adjustment. The registry is not uniformly current: records older than a year range from 0.4\% for the largest network to 43.0\% for non-networked stations, a pattern that says nothing about whether stations work. Random removal reproduces the arithmetic of independent failure, and localized removal produces a wide, heavy-tailed spread of lost reach and added distance. The registry has no port-status history, so uptime, failed-session rates and observed recovery cannot be assessed from it. Future work should join this design to open port-level status or attempt outcomes with a defensible denominator. It should also replace the sample-based road adjustment with a full routed analysis and test the counterfactual scenarios against documented disruptions.
 
-Future work should join the same design to open port-level status or attempt outcomes with a defensible denominator. It should also replace straight-line distance with road travel time and test the simulated scenarios against documented disruptions.
+\section*{Data availability}
+Station and population inputs are public and are described in the Methods; raw files are not redistributed. Derived result tables, checksums and run manifests will be released at [TODO: repository URL to be added by the author on publication].
 
-\section*{Data and code availability}
-Station and population inputs are public and are described in the Methodology; raw files are not redistributed. Code, derived result tables, checksums and run manifests will be released at [TODO: repository URL to be added by the author on publication].
+\section*{Code availability}
+The analysis code is available at [TODO: repository URL to be added by the author on publication].
 
-\section*{Declaration of generative AI use}
-An AI assistant (Claude, Anthropic) was used during this work to write and test analysis code and to draft and edit text. The author reviewed the outputs and takes responsibility for the content. Authorship statement pending: [TODO: author to confirm or amend before submission.]
+\section*{Author contributions}
+Roles are pending: [TODO: author to assign contributions.]
 
-\section*{CRediT authorship contribution statement}
-Roles pending: [TODO: author to assign CRediT roles.]
-
-\section*{Declaration of competing interest}
-Interests pending: [TODO: author to declare any competing interests.]
+\section*{Competing interests}
+Interests are pending: [TODO: author to declare any competing interests.]
 
 \section*{Funding}
-Funding pending: [TODO: author to state funding sources or none.]
+Funding is pending: [TODO: author to state sources or none.]
 
 \FloatBarrier
-\bibliographystyle{elsarticle-harv}
+\bibliographystyle{unsrtnat}
 \bibliography{refs}
 \end{document}

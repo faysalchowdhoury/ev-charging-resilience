@@ -1,0 +1,7 @@
+ratio_basis,threshold_km_road,pop_share_road_adjusted,evidence_class,is_synthetic_fixture
+median,10,0.7724277609761959,modeled,False
+median,25,0.9226971622243465,modeled,False
+p75,10,0.7324814773093443,modeled,False
+p75,25,0.9043928111583383,modeled,False
+straight_line,10,0.8379861593363963,modeled,False
+straight_line,25,0.9549735092048669,modeled,False

@@ -1,0 +1,30 @@
+\documentclass[11pt]{article}
+\usepackage[table]{xcolor}
+\usepackage{graphicx,booktabs,threeparttable,tabularx,colortbl,placeins,amsmath,siunitx}
+\usepackage[top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\graphicspath{{../figures/}{../figures/simulated/}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\title{Supplementary Information: National access to public EV fast charging and the observability limits of its registry}
+\author{Faysal Chowdhoury}
+\date{}
+\begin{document}
+\maketitle
+\noindent This file holds supporting tables and figures referred to in the main text. All values come from the result files produced by the analysis code; simulated results are labelled as such.
+
+\section*{Supplementary tables}
+\input{tables/tab_funnel}
+\input{tables/tab_sensitivity}
+\input{tables/tab_random}
+\input{tables/tab_events}
+\FloatBarrier
+\section*{Supplementary figures}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.7\textwidth,height=0.62\textheight,keepaspectratio]{fig1_state_dc_fast_potential_access.pdf}
+\caption{Share of state population within 25 km of an eligible DC fast station, 50 states and DC (reported inventory, modeled distance).}
+\end{figure}
+\FloatBarrier
+\end{document}

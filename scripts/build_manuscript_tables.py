@@ -177,8 +177,38 @@ def main() -> int:
     F["state_dc25_p25"] = round(float(dd["state_share_p25"]) * 100, 1); F["state_dc25_p75"] = round(float(dd["state_share_p75"]) * 100, 1)
     cs = pd.read_csv(t / "coverage_by_state.csv"); cs = cs[cs.scenario == "dc_any"].sort_values("share_pop_within_25km")
     F["fifth_lowest_state_share"] = round(float(cs.iloc[4]["share_pop_within_25km"]) * 100, 1)
+    # Road-distance validation (sample) and road-calibrated national sensitivity: modeled
+    rv = pd.read_csv(t / "road_validation_summary.csv")
+    ra = pd.read_csv(t / "road_adjusted_national_sensitivity.csv")
+    rp = pd.read_csv(t / "road_validation_pairs.csv")
+    F["road_n_pairs"] = int(len(rp)); F["road_n_origins"] = int(rp["origin_id"].nunique())
+    rows = []
+    for _, r in rv.iterrows():
+        c = r["density_class"]
+        rows.append([c, n(r["n_origins"]), f"{r['ratio_median']:.2f} ({r['ratio_p25']:.2f}--{r['ratio_p75']:.2f})",
+                     pct(r["share_ratio_above_1p3"], 0), pct(r["straight_within_25km"], 0), pct(r["road_within_25km"], 0),
+                     pct(r["straight_in_road_out_25km"], 1), f"{r['snap_m_median']:.0f}"])
+        F[f"road_{c}_ratio_median"] = round(float(r["ratio_median"]), 2)
+        F[f"road_{c}_ratio_p25"] = round(float(r["ratio_p25"]), 2); F[f"road_{c}_ratio_p75"] = round(float(r["ratio_p75"]), 2)
+        F[f"road_{c}_share_above_1p3"] = round(float(r["share_ratio_above_1p3"]) * 100, 0)
+        F[f"road_{c}_straight25"] = round(float(r["straight_within_25km"]) * 100, 0)
+        F[f"road_{c}_road25"] = round(float(r["road_within_25km"]) * 100, 0)
+        F[f"road_{c}_straight10"] = round(float(r["straight_within_10km"]) * 100, 0)
+        F[f"road_{c}_road10"] = round(float(r["road_within_10km"]) * 100, 0)
+        F[f"road_{c}_in_out25"] = round(float(r["straight_in_road_out_25km"]) * 100, 1)
+        F[f"road_{c}_snap_m"] = round(float(r["snap_m_median"]), 0)
+        F[f"road_{c}_min_median"] = round(float(r["road_min_best3_median"]), 1)
+    (out / "tab_road.tex").write_text(wrap(
+        "tab:road", "Road-distance validation on a stratified tract sample: ratio of road to straight-line distance and agreement of the 25 km criterion.",
+        "lrrrrrrr",
+        ["Density class", "Tracts", "Road/straight median (IQR)", "Ratio above 1.3", "Straight within 25 km", "Road within 25 km", "Straight in, road out", "Snap (m)"], rows,
+        note="MODELED. Tracts are sampled at random within density proxy classes (200 each) and routed with OSRM on OpenStreetMap to their three straight-line-nearest eligible DC fast stations. The ratio uses the nearest station by straight line. Road within 25 km uses the best of those three, so it can overstate road distance when another station is closer by road. Snap is the median distance from the tract center to the nearest road. Class values are unweighted over sampled tracts."),
+        encoding="utf-8")
+    for _, r in ra.iterrows():
+        F[f"roadadj_{r['ratio_basis']}_{int(r['threshold_km_road'])}"] = round(float(r["pop_share_road_adjusted"]) * 100, 1)
     F["python_version"] = 3.12
     F["lit_yu2025_dac_fewer_stations_pct"] = 64
+    F["lit_hanig2025_federal_billion_usd"] = 7.5
     (root / "paper" / "manuscript" / "results_frozen.json").write_text(json.dumps(F, indent=1, sort_keys=True), encoding="utf-8")
     print("wrote tables and", len(F), "frozen numbers")
     return 0
