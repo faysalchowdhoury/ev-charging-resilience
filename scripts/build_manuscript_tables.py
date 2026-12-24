@@ -289,6 +289,7 @@ def main() -> int:
     F["python_version"] = 3.12
     F["lit_yu2025_dac_fewer_stations_pct"] = 64
     F["lit_hanig2025_federal_billion_usd"] = 7.5
+    F["lit_raman2022_ride_success_floor_pct"] = 99.7  # Raman et al. 2022, read in full (Europe PMC PMC9184540)
     (root / "paper" / "manuscript" / "results_frozen.json").write_text(json.dumps(F, indent=1, sort_keys=True), encoding="utf-8")
     print("wrote tables and", len(F), "frozen numbers")
     return 0

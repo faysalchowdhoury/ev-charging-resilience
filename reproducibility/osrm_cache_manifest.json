@@ -1,0 +1,21 @@
+{
+  "archive": "osrm_cache_responses.tar.gz",
+  "archive_sha256": "dc870897272b611982818105afd17a210f061ed0503f87ab836f951a415ebe0c",
+  "archive_bytes": 1560433,
+  "source": "public OSRM demo server, table service, driving profile, free flow",
+  "directories": {
+    "osrm_cache_k8": {
+      "files": 1477,
+      "earliest_utc": "2026-12-24T07:58:41+00:00",
+      "latest_utc": "2026-12-24T08:37:22+00:00",
+      "combined_sha256": "3e136ed4b40558bf7239bbde3f6021ee1c0e7f8ca6f51a254ff20a854be9e8d3"
+    },
+    "osrm_cache_k20": {
+      "files": 359,
+      "earliest_utc": "2026-12-24T08:38:13+00:00",
+      "latest_utc": "2026-12-24T16:14:40+00:00",
+      "combined_sha256": "249bdc85aeeb4ea13d3f5da088284157fc23525d0fa9786e62bed932ea8a4600"
+    }
+  },
+  "note": "Responses replayed by scripts/validate_road_distance.py when a sampled origin is cached (keyed by origin_id). Fresh queries may differ if the server's road data change."
+}

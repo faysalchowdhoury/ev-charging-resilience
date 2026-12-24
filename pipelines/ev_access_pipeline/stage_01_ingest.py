@@ -17,7 +17,7 @@ def run(root: Path = ROOT) -> StageManifest:
     dens = pd.read_csv(require(t / "coverage_by_density_proxy.csv"))
     nat = pd.read_csv(require(t / "national_coverage.csv"))
     osm = pd.read_csv(require(t / "osm_inventory_comparison.csv")).iloc[0]
-    inv = json.loads(require(root / "reports" / "run_manifests" / "inventory_afdc_current.json").read_text())
+    inv = json.loads(require(root / "reports" / "run_manifests" / "manifest_afdc_current_alt_fuel_stations_elec_us.csv.json").read_text())
 
     afdc_rows = int(funnel.loc[funnel["step"] == "all AFDC electric rows", "n_stations"].iloc[0])
     tracts = int(dens.loc[dens["scenario"] == "dc_any", "n_tracts"].sum())
@@ -34,8 +34,8 @@ def run(root: Path = ROOT) -> StageManifest:
         counts={
             "afdc_rows": afdc_rows, "tracts": tracts, "population": pop,
             "osm_elements": int(osm["osm_dcfast_elements"]),
-            "afdc_snapshot_date": str(inv["generated_at_utc"])[:10],
-            "afdc_file_sha256": str(inv["digest"]), "osm_sha256": str(osm["osm_sha256"]),
+            "afdc_snapshot_date": str(inv["retrieved_at"])[:10],
+            "afdc_file_sha256": str(inv["sha256"]), "osm_sha256": str(osm["osm_sha256"]),
         },
         inputs=[input_record(t / "station_funnel.csv"), input_record(t / "osm_inventory_comparison.csv")],
         checks=checks, notes=notes,

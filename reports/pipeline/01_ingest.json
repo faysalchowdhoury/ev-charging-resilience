@@ -4,7 +4,7 @@
     "osm_sha256_matches_recorded": true
   },
   "counts": {
-    "afdc_file_sha256": "1111d99079eae119d1163b552e819944b7624d93761606113201aae8a654f4cd",
+    "afdc_file_sha256": "b20b298dbb7700cfda3283e79641287f2a69e7e3a36b539fa52ea0fb9a01f36b",
     "afdc_rows": 92482,
     "afdc_snapshot_date": "2026-12-23",
     "osm_elements": 2252,
