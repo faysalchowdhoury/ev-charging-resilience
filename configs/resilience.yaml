@@ -1,0 +1,12 @@
+empirical:
+  baseline: pre_event_median
+  baseline_window_hours: 168
+  recovery_threshold: 0.95
+  allow_missing_in_window: false
+simulation:            # always written to simulated-labelled tables only
+  seed: 20261222
+  implemented_scenarios: [station_removal, localized_removal]
+  not_implemented: [derating, corridor_closure, demand_surge]   # no real inputs to ground them yet
+  localized_radius_km: [5, 10, 25]
+  n_localized_centers: 300       # station-centered random draws per radius (exploratory)
+  derating_factors: [0.5, 0.75]

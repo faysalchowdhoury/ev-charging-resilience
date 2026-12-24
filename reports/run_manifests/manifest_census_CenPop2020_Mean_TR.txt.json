@@ -1,0 +1,17 @@
+{
+  "access": "public",
+  "digest": "e1408fb3781cac328bba1387905aa29ad446fa6be4e2e9e54ca8052d931455c9",
+  "file": "CenPop2020_Mean_TR.txt",
+  "generated_at_utc": "2026-12-23T05:08:48.400047+00:00",
+  "geographic_coverage": "UNVERIFIED",
+  "license_note": "See source terms; not machine-verified.",
+  "origin": "local file; official refs: https://www.census.gov/data/developers/data-sets/acs-5year.html, https://www.census.gov/programs-surveys/geography/guidance/geo-areas/urban-rural.html",
+  "retrieved_at": "2026-12-23T05:01:00+00:00",
+  "schema_or_dictionary_version": "UNVERIFIED",
+  "sha256": "137d5b7bc8139a385c2022f54a9aca00ea56bc5ad81c936cf8134e977d50d2c5",
+  "size_bytes": 3583604,
+  "source_key": "census",
+  "source_name": "Census ACS 5-year and urban/rural",
+  "source_release": "2020 Census Centers of Population (tract) + 2020 Gazetteer tracts",
+  "validation": {}
+}

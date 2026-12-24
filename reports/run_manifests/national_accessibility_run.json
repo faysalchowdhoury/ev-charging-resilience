@@ -1,0 +1,88 @@
+{
+  "access": "derived",
+  "digest": "941021828ae7d976c842dab76e4d4db9ee376dccdb857b6a349f7ce45b106f8d",
+  "file": "station_inventory_snapshot.csv",
+  "generated_at_utc": "2026-12-23T05:29:10.007042+00:00",
+  "geographic_coverage": "UNVERIFIED",
+  "license_note": "UNSPECIFIED",
+  "origin": "derived from AFDC snapshot + Census 2020 CenPop tracts",
+  "parameters": {
+    "bootstrap": {
+      "n_boot": 1000,
+      "seed": 20261222
+    },
+    "circuity": 1.3,
+    "connector_compatibility": "required",
+    "decay_beta_per_min": 0.1,
+    "max_travel_time_min": 30,
+    "public_access_only": true,
+    "radius_km": 25.0,
+    "scenarios": [
+      "dc_any",
+      "dc_ccs",
+      "dc_nacs",
+      "l2plus"
+    ],
+    "speed_kmh": 40.0,
+    "station_tract_link_km": [
+      2.0,
+      5.0,
+      10.0
+    ],
+    "thresholds_km": [
+      10.0,
+      25.0
+    ]
+  },
+  "retrieved_at": "UNSPECIFIED",
+  "schema_or_dictionary_version": "UNVERIFIED",
+  "sha256": "7276716fde4d36af1b5f41da77f18d8e12733e1109a8bc872a1a265e7ac6b641",
+  "size_bytes": 32226876,
+  "source_key": "derived",
+  "source_name": "tract accessibility run",
+  "source_release": "derived",
+  "validation": {
+    "dc_any": {
+      "eligible_after_missing_ports": 16104,
+      "stations": {
+        "after_coordinates": 83236,
+        "after_public_unrestricted": 83236,
+        "after_scenario_filter": 16104,
+        "after_status_filter": 90677,
+        "in_scope": 92455
+      }
+    },
+    "dc_ccs": {
+      "eligible_after_missing_ports": 12864,
+      "stations": {
+        "after_coordinates": 83236,
+        "after_public_unrestricted": 83236,
+        "after_scenario_filter": 12864,
+        "after_status_filter": 90677,
+        "in_scope": 92455
+      }
+    },
+    "dc_nacs": {
+      "eligible_after_missing_ports": 5627,
+      "stations": {
+        "after_coordinates": 83236,
+        "after_public_unrestricted": 83236,
+        "after_scenario_filter": 5627,
+        "after_status_filter": 90677,
+        "in_scope": 92455
+      }
+    },
+    "l2plus": {
+      "eligible_after_missing_ports": 83176,
+      "stations": {
+        "after_coordinates": 83236,
+        "after_public_unrestricted": 83236,
+        "after_scenario_filter": 83176,
+        "after_status_filter": 90677,
+        "in_scope": 92455
+      }
+    },
+    "n_tracts": 84414,
+    "population": 331449281
+  }
+}

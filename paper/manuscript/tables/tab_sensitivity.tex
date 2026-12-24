@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Sensitivity of national DC fast coverage to status and geocode rules.}
+\label{tab:sensitivity}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Variant & Stations & Within 10 km & Within 25 km \\
+\midrule
+Baseline (status E only) & 16{,}104 & 83.80\% & 95.50\% \\
+Include status T & 16{,}589 & 84.05\% & 95.68\% \\
+Exclude approximate geocodes & 16{,}101 & 83.79\% & 95.50\% \\
+\bottomrule
+\end{tabular}}
+\par\vspace{3pt}\parbox{\textwidth}{\footnotesize\emph{Note.} Straight-line distance does not depend on the circuity or speed proxy, so those assumptions do not enter this table.}
+\end{table}

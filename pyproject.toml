@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evresilience"
+version = "0.1.0"
+description = "Observability-aware assessment of public EV charging accessibility and resilience (US, 2020-2026, right-censored)."
+requires-python = ">=3.10"
+readme = "README.md"
+dependencies = [
+  "pydantic>=2.6,<3",
+  "pandas>=2.1,<3",
+  "numpy>=2.0,<2.4",   # np.trapezoid needs >=2.0; pandas 2.3 warns on newer NumPy
+  "scikit-learn>=1.4,<2",
+  "pyyaml>=6,<7",
+  "matplotlib>=3.8,<4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9", "ruff>=0.5"]
+# Deliberately NOT a dependency: torch. Deep models are gated (see models/spatiotemporal.py).
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"*" = ["E501"]   # line length is style, not correctness
+"scripts/build_manuscript_tables.py" = ["E702", "E741", "F841"]
+"scripts/render_manuscript_figures.py" = ["E702"]
+"scripts/render_state_map.py" = ["E702", "B905"]

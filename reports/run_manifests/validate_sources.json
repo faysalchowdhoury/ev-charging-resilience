@@ -1,0 +1,128 @@
+{
+  "digest": "1ee4f32963d8c28af46f7380e3e6a40997f4994c6a0de22fab3944d55710f5ae",
+  "missing_required": [],
+  "sources": [
+    {
+      "access": "public",
+      "files": [
+        {
+          "name": "alt_fuel_stations_elec_us.csv",
+          "sha256": "b20b298dbb7700cfda3283e79641287f2a69e7e3a36b539fa52ea0fb9a01f36b",
+          "size_bytes": 31793345
+        }
+      ],
+      "local_dir": "data/raw/afdc_current",
+      "n_files": 1,
+      "required_for_panel": true,
+      "schema_verified": true,
+      "source": "afdc_current",
+      "status": "present"
+    },
+    {
+      "access": "public",
+      "files": [],
+      "local_dir": "data/raw/afdc_history",
+      "n_files": 0,
+      "required_for_panel": false,
+      "schema_verified": false,
+      "source": "afdc_history",
+      "status": "ABSENT"
+    },
+    {
+      "access": "public",
+      "files": [],
+      "local_dir": "data/raw/evwatts",
+      "n_files": 0,
+      "required_for_panel": false,
+      "schema_verified": false,
+      "source": "evwatts",
+      "status": "ABSENT"
+    },
+    {
+      "access": "registration",
+      "files": [],
+      "local_dir": "data/raw/acn",
+      "n_files": 0,
+      "required_for_panel": false,
+      "schema_verified": false,
+      "source": "acn",
+      "status": "ABSENT"
+    },
+    {
+      "access": "licensed",
+      "files": [],
+      "local_dir": "data/raw/npmrds",
+      "n_files": 0,
+      "required_for_panel": false,
+      "schema_verified": false,
+      "source": "npmrds",
+      "status": "ABSENT"
+    },
+    {
+      "access": "public",
+      "files": [],
+      "local_dir": "data/raw/noaa_isd",
+      "n_files": 0,
+      "required_for_panel": false,
+      "schema_verified": false,
+      "source": "noaa_isd",
+      "status": "ABSENT"
+    },
+    {
+      "access": "public",
+      "files": [],
+      "local_dir": "data/raw/eagle_i",
+      "n_files": 0,
+      "required_for_panel": false,
+      "schema_verified": false,
+      "source": "eagle_i",
+      "status": "ABSENT"
+    },
+    {
+      "access": "public",
+      "files": [],
+      "local_dir": "data/raw/eia861",
+      "n_files": 0,
+      "required_for_panel": false,
+      "schema_verified": false,
+      "source": "eia861",
+      "status": "ABSENT"
+    },
+    {
+      "access": "public",
+      "files": [],
+      "local_dir": "data/raw/hpms",
+      "n_files": 0,
+      "required_for_panel": false,
+      "schema_verified": false,
+      "source": "hpms",
+      "status": "ABSENT"
+    },
+    {
+      "access": "public",
+      "files": [
+        {
+          "name": "2020_Gaz_tracts_national.txt",
+          "sha256": "a49f3f3b654a8f44eb2ba9d3d3de43caabb0075d4562083c699129153cedfcf1",
+          "size_bytes": 17164586
+        },
+        {
+          "name": "CenPop2020_Mean_TR.txt",
+          "sha256": "137d5b7bc8139a385c2022f54a9aca00ea56bc5ad81c936cf8134e977d50d2c5",
+          "size_bytes": 3583604
+        },
+        {
+          "name": "gaz_tracts.zip",
+          "sha256": "992378ed33221d06e099e655a89d96a62fe2a67fca4f914af2288f2426136ffe",
+          "size_bytes": 2420793
+        }
+      ],
+      "local_dir": "data/raw/census",
+      "n_files": 3,
+      "required_for_panel": false,
+      "schema_verified": false,
+      "source": "census",
+      "status": "present"
+    }
+  ]
+}

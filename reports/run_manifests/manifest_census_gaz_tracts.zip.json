@@ -1,0 +1,17 @@
+{
+  "access": "public",
+  "digest": "54f8da86e8359fe1f9239bafc62f13a13a900bfb62a02e359400f54ffb102482",
+  "file": "gaz_tracts.zip",
+  "generated_at_utc": "2026-12-23T05:08:48.409039+00:00",
+  "geographic_coverage": "UNVERIFIED",
+  "license_note": "See source terms; not machine-verified.",
+  "origin": "local file; official refs: https://www.census.gov/data/developers/data-sets/acs-5year.html, https://www.census.gov/programs-surveys/geography/guidance/geo-areas/urban-rural.html",
+  "retrieved_at": "2026-12-23T05:01:00+00:00",
+  "schema_or_dictionary_version": "UNVERIFIED",
+  "sha256": "992378ed33221d06e099e655a89d96a62fe2a67fca4f914af2288f2426136ffe",
+  "size_bytes": 2420793,
+  "source_key": "census",
+  "source_name": "Census ACS 5-year and urban/rural",
+  "source_release": "2020 Census Centers of Population (tract) + 2020 Gazetteer tracts",
+  "validation": {}
+}

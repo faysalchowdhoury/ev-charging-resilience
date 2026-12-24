@@ -1,0 +1,17 @@
+station_id,latitude,longitude,state,n_ports,connector_types,charging_class,public_access,source_name,source_release,retrieval_timestamp,evidence_class,is_synthetic_fixture
+S00,40.0,-100.0,ZA,2,CCS,l2,True,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True
+S01,40.0,-99.96,ZA,3,CCS|NACS,dc_fast,True,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True
+S02,40.0,-99.92,ZB,4,CCS,dc_fast,True,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True
+S03,40.0,-99.88,ZB,2,CCS|NACS,l2,True,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True
+S10,40.04,-100.0,ZA,3,CCS|NACS,dc_fast,True,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True
+S11,40.04,-99.96,ZA,4,CCS,dc_fast,True,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True
+S12,40.04,-99.92,ZB,2,CCS|NACS,l2,True,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True
+S13,40.04,-99.88,ZB,3,CCS,dc_fast,True,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True
+S20,40.08,-100.0,ZA,4,CCS,dc_fast,True,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True
+S21,40.08,-99.96,ZA,2,CCS|NACS,l2,True,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True
+S22,40.08,-99.92,ZB,3,CCS,dc_fast,True,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True
+S23,40.08,-99.88,ZB,4,CCS|NACS,dc_fast,True,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True
+S30,40.12,-100.0,ZA,2,CCS|NACS,l2,True,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True
+S31,40.12,-99.96,ZA,3,CCS,dc_fast,True,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True
+S32,40.12,-99.92,ZB,4,CCS|NACS,dc_fast,True,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True
+S33,40.12,-99.88,ZB,2,CCS,l2,True,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True

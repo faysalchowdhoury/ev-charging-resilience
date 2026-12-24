@@ -1,0 +1,17 @@
+station_id,status,source_name,source_release,retrieval_timestamp,evidence_class,is_synthetic_fixture
+S00,available,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True
+S01,occupied,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True
+S02,unknown,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True
+S03,available,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True
+S10,available,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True
+S11,unknown,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True
+S12,available,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True
+S13,available,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True
+S20,unknown,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True
+S21,unknown,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True
+S22,occupied,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True
+S23,down,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True
+S30,unknown,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True
+S31,available,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True
+S32,available,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True
+S33,unknown,SYNTHETIC_FIXTURE,fixture-v1,2026-12-22T00:00:00+00:00,reported,True

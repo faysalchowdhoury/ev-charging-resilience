@@ -1,0 +1,21 @@
+scenario_type,redundancy_bin,n_tract_draws,population_weight,mean_relative_loss_popweighted,share_pop_losing_all_reach,evidence_class,is_synthetic_fixture,note
+localized_removal_r10km,1,192.0,655130.0,0.24062399829041564,0.24062399829041564,simulated,False,counterfactual removal on inventory-based potential accessibility; not observed outages
+localized_removal_r10km,2-4,1073.0,3954789.0,0.3369126751441304,0.21862278872526447,simulated,False,counterfactual removal on inventory-based potential accessibility; not observed outages
+localized_removal_r10km,5-9,2133.0,8162623.0,0.40295372098009535,0.1330446107825879,simulated,False,counterfactual removal on inventory-based potential accessibility; not observed outages
+localized_removal_r10km,10-19,4476.0,18613684.0,0.28089562190629785,0.01861603538557977,simulated,False,counterfactual removal on inventory-based potential accessibility; not observed outages
+localized_removal_r10km,20+,124749.0,524286179.0,0.1511632101269786,0.0,simulated,False,counterfactual removal on inventory-based potential accessibility; not observed outages
+localized_removal_r25km,1,523.0,1760430.0,0.17442045409360213,0.17442045409360213,simulated,False,counterfactual removal on inventory-based potential accessibility; not observed outages
+localized_removal_r25km,2-4,2398.0,8808019.0,0.26287196276273206,0.1957057540407213,simulated,False,counterfactual removal on inventory-based potential accessibility; not observed outages
+localized_removal_r25km,5-9,3888.0,14911903.0,0.36767388754581043,0.230074592089286,simulated,False,counterfactual removal on inventory-based potential accessibility; not observed outages
+localized_removal_r25km,10-19,8297.0,34557599.0,0.3226635082805177,0.10997575381322065,simulated,False,counterfactual removal on inventory-based potential accessibility; not observed outages
+localized_removal_r25km,20+,182737.0,773873123.0,0.4260986546273839,0.013493023196775372,simulated,False,counterfactual removal on inventory-based potential accessibility; not observed outages
+localized_removal_r5km,1,105.0,337382.0,0.3332157613624912,0.3332157613624912,simulated,False,counterfactual removal on inventory-based potential accessibility; not observed outages
+localized_removal_r5km,2-4,784.0,2843549.0,0.3611152960428659,0.20130442626450257,simulated,False,counterfactual removal on inventory-based potential accessibility; not observed outages
+localized_removal_r5km,5-9,1687.0,6446855.0,0.3876749162721373,0.04719432963824997,simulated,False,counterfactual removal on inventory-based potential accessibility; not observed outages
+localized_removal_r5km,10-19,3432.0,14241082.0,0.2013985576431251,0.0015351361645133425,simulated,False,counterfactual removal on inventory-based potential accessibility; not observed outages
+localized_removal_r5km,20+,104110.0,435151646.0,0.0687268718597711,0.0,simulated,False,counterfactual removal on inventory-based potential accessibility; not observed outages
+station_removal,1,16120.0,53250435.0,0.10703339794313417,0.10703339794313417,simulated,False,counterfactual removal on inventory-based potential accessibility; not observed outages
+station_removal,2-4,42760.0,151487725.0,0.10324093023112055,0.004972449087871641,simulated,False,counterfactual removal on inventory-based potential accessibility; not observed outages
+station_removal,5-9,46015.0,175982875.0,0.09802015691806658,0.0,simulated,False,counterfactual removal on inventory-based potential accessibility; not observed outages
+station_removal,10-19,61615.0,247507425.0,0.09545500058402616,0.0,simulated,False,counterfactual removal on inventory-based potential accessibility; not observed outages
+station_removal,20+,230290.0,954397955.0,0.10189353236528877,0.0,simulated,False,counterfactual removal on inventory-based potential accessibility; not observed outages

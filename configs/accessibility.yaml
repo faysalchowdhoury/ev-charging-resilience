@@ -1,0 +1,21 @@
+# Potential (inventory-based) accessibility parameters. Design assumptions, not findings.
+potential:
+  max_travel_time_min: 30        # used by the OD-table path (fixtures / user-supplied OD)
+  decay_beta_per_min: 0.1        # exp(-beta * t) weighting
+  public_access_only: true
+  connector_compatibility: required
+national:                        # coordinate-based path used with real AFDC + Census tracts
+  radius_km: 25.0                # reach radius for counts/decay sums
+  thresholds_km: [10.0, 25.0]
+  circuity: 1.3                  # ASSUMPTION: road/straight-line ratio (proxy, not measured)
+  speed_kmh: 40.0                # ASSUMPTION: constant speed (proxy; no congestion data used)
+  scenarios: [dc_any, dc_ccs, dc_nacs, l2plus]
+  bootstrap: {n_boot: 1000, seed: 20261222}
+  station_tract_link_km: [2.0, 5.0, 10.0]
+travel_time:
+  basis: euclidean_proxy         # NOT road travel time; NPMRDS (licensed) is not used
+status_adjusted:
+  min_status_coverage: 0.5
+  down_status_removes_station: true
+  unknown_status_kept_and_flagged: true
+  note: "No station-level time-stamped status exists in the AFDC snapshot; status-adjusted accessibility is not computed on real data."

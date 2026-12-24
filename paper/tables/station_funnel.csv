@@ -1,0 +1,25 @@
+scenario,step,n_stations,n_removed_at_step
+dc_any,all AFDC electric rows,92482,0
+dc_any,in 50 states + DC (territories removed),92455,27
+dc_any,"scenario class: public DC fast, any connector (all statuses, all access)",17100,75355
+dc_any,reported status E (T and P removed),16514,586
+dc_any,"public and unrestricted (private, patron-only, unknown removed)",16104,410
+dc_any,has coordinates,16104,0
+dc_ccs,all AFDC electric rows,92482,0
+dc_ccs,in 50 states + DC (territories removed),92455,27
+dc_ccs,"scenario class: public DC fast with CCS (J1772COMBO) (all statuses, all access)",13823,78632
+dc_ccs,reported status E (T and P removed),13245,578
+dc_ccs,"public and unrestricted (private, patron-only, unknown removed)",12864,381
+dc_ccs,has coordinates,12864,0
+dc_nacs,all AFDC electric rows,92482,0
+dc_nacs,in 50 states + DC (territories removed),92455,27
+dc_nacs,"scenario class: public DC fast with NACS (TESLA/J3400) (all statuses, all access)",5686,86769
+dc_nacs,reported status E (T and P removed),5636,50
+dc_nacs,"public and unrestricted (private, patron-only, unknown removed)",5627,9
+dc_nacs,has coordinates,5627,0
+l2plus,all AFDC electric rows,92482,0
+l2plus,in 50 states + DC (territories removed),92455,27
+l2plus,"scenario class: public Level 2 or DC fast, any connector (all statuses, all access)",91964,491
+l2plus,reported status E (T and P removed),90191,1773
+l2plus,"public and unrestricted (private, patron-only, unknown removed)",83176,7015
+l2plus,has coordinates,83176,0

@@ -1,0 +1,7 @@
+variant,threshold_km,n_stations,share_pop_covered
+baseline_E_only,10.0,16104,0.8379861593363963
+baseline_E_only,25.0,16104,0.9549735092048669
+include_temporarily_unavailable,10.0,16589,0.8405151495863404
+include_temporarily_unavailable,25.0,16589,0.9568397102662594
+exclude_approximate_geocode,10.0,16101,0.837882927855861
+exclude_approximate_geocode,25.0,16101,0.9549735092048669

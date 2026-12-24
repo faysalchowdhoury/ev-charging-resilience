@@ -1,0 +1,7 @@
+background: "#FFFFFF"
+font_family: Times New Roman
+fallback_serif: [DejaVu Serif]     # a warning is emitted when the fallback is used
+dpi: 300
+raster_formats: [png, tiff]
+vector_formats: [pdf, svg]
+simulated_label: "SIMULATED (not observed)"

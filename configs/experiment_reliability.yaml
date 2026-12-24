@@ -1,0 +1,29 @@
+# Reliability / observability experiment design. Values are design parameters, not results.
+availability:
+  min_port_coverage: 0.5          # share of eligible port-time with known status required to report
+  stale_after_hours: 24           # a status observation is held at most this long
+  planned_outage_treatment: exclude_from_denominator   # reported separately
+  unknown_treatment: exclude_from_denominator          # never recoded as up or down
+service_reliability:
+  require_failed_and_success: true
+  min_eligible_attempts: 100
+splits:
+  temporal:
+    train_end: "2022-12-31T23:59:59Z"
+    val_end: "2023-12-31T23:59:59Z"
+    purge_gap_days: 7
+    group_col: session_id
+  spatial:
+    holdout_unit: [site_id, state]   # evaluated separately
+    seed: 20261222
+uncertainty:
+  bootstrap_cluster: [site_id, state]
+  n_boot: 1000
+  conformal_alpha: 0.1
+  calibration_set_separate_from_test: true
+deep_learning_gate:
+  min_sites: 200
+  min_steps_per_site: 2000
+  require_observed_target: true
+  require_baselines: true
+  require_documented_rationale: true

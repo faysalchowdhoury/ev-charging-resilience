@@ -1,0 +1,137 @@
+# Source registry. Facts here come from the project brief only (URLs, stated coverage).
+# schema_verified stays false until a person has inspected the official dictionary or an
+# actual downloaded file and filled column_map. Loaders refuse to guess column names.
+study:
+  start: "2020-01-01"
+  freeze: "2026-12-22"          # administrative data freeze
+  right_censored_year: 2026     # 2026 is incomplete; never described as a complete year
+
+sources:
+  afdc_current:
+    required_for_panel: true
+    access: public
+    local_dir: data/raw/afdc_current
+    urls:
+      fields: https://afdc.energy.gov/data_download/alt_fuel_stations_format
+      release_notes: https://afdc.energy.gov/stations/release-notes
+    evidence_class: reported
+    # Verified 2026-12-23 against the official dictionary page AND the header of the real CSV below.
+    schema_verified: true
+    release: "AFDC Station Locator live snapshot (HTTP Last-Modified 2026-12-23T04:42:09Z); no version id published"
+    retrieved_at: "2026-12-23T04:58:09+00:00"
+    retrieval_endpoint: "developer.nlr.gov /api/alt-fuel-stations/v1.csv (fuel_type=ELEC, country=US, status=all, access=all)"
+    column_map:                 # canonical_field: source CSV header (display-style, verified in file)
+      station_id: "ID"
+      latitude: "Latitude"
+      longitude: "Longitude"
+      state: "State"
+      operator: "EV Network"
+      status_code: "Status Code"
+      access_code: "Access Code"
+      restricted_access: "Restricted Access"
+      ev_level1: "EV Level1 EVSE Num"
+      ev_level2: "EV Level2 EVSE Num"
+      ev_dc_fast: "EV DC Fast Count"
+      connector_types_raw: "EV Connector Types"
+      geocode_status: "Geocode Status"
+      open_date: "Open Date"
+      date_last_confirmed: "Date Last Confirmed"
+      updated_at: "Updated At"
+      fuel_type_code: "Fuel Type Code"
+      country: "Country"
+      facility_type: "Facility Type"
+    notes: "A current snapshot is not a 2020 snapshot. Status is inventory/status reporting, not port uptime."
+  afdc_history:
+    required_for_panel: false
+    access: public
+    local_dir: data/raw/afdc_history
+    urls:
+      fields: https://afdc.energy.gov/data_download/historical_stations_format
+      download: https://afdc.energy.gov/data_download
+    evidence_class: reported
+    schema_verified: false
+    column_map: {}
+    notes: "Query limits and coverage unverified."
+  evwatts:
+    required_for_panel: false
+    access: public
+    local_dir: data/raw/evwatts
+    urls:
+      dataset: https://livewire.energy.gov/publication/2622
+      dictionary: https://livewire.energy.gov/api/datasets/evwatts/evwatts.public/files/dictionary-evwatts.evwatts.public.pdf
+    evidence_class: observed
+    observed_period_stated: ["2019", "2022"]   # as described; do not extend to 2023-2026
+    schema_verified: false
+    column_map: {}
+  acn:
+    required_for_panel: false
+    access: registration            # token may be required; read from env ACN_API_TOKEN
+    local_dir: data/raw/acn
+    urls:
+      dataset: https://ev.caltech.edu/dataset
+    evidence_class: observed
+    schema_verified: false
+    column_map: {}
+    notes: "Supplementary multi-site sample; not nationally representative; sessions are not failed-attempt denominators."
+  npmrds:
+    required_for_panel: false
+    access: licensed
+    auto_fetch: false               # never fetched automatically
+    local_dir: data/raw/npmrds
+    urls:
+      access: https://ritis.org/access
+      metadata: https://files.ritis.org/public/pda/help/NPMRDS.pdf
+    evidence_class: observed
+    schema_verified: false
+    column_map: {}
+    notes: "Local licensed drops only. Missing probe bins stay missing (not zero speed). NHS coverage only."
+  noaa_isd:
+    required_for_panel: false
+    access: public
+    local_dir: data/raw/noaa_isd
+    urls:
+      product: https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database
+    evidence_class: observed
+    schema_verified: false
+    column_map: {}
+    missing_sentinels: {}           # fill from the official format document after inspection
+  eagle_i:
+    required_for_panel: false
+    access: public
+    local_dir: data/raw/eagle_i
+    urls:
+      paper_2014_2022: https://www.nature.com/articles/s41597-024-03095-5
+      dataset_2025: https://www.osti.gov/biblio/3012826
+    evidence_class: observed
+    schema_verified: false
+    column_map: {}
+    notes: "County-level customers-out. Continuity for 2023-24 and 2026 unverified; never interpolate years."
+  eia861:
+    required_for_panel: false
+    access: public
+    local_dir: data/raw/eia861
+    urls:
+      product: https://www.eia.gov/electricity/data/eia861/
+    evidence_class: reported
+    schema_verified: false
+    column_map: {}
+  hpms:
+    required_for_panel: false
+    access: public
+    local_dir: data/raw/hpms
+    urls:
+      program: https://highways.dot.gov/policy/policy-information/data-programs/hpms
+    evidence_class: reported
+    schema_verified: false
+    column_map: {}
+  census:
+    required_for_panel: false
+    access: public
+    local_dir: data/raw/census
+    urls:
+      acs: https://www.census.gov/data/developers/data-sets/acs-5year.html
+      urban_rural: https://www.census.gov/programs-surveys/geography/guidance/geo-areas/urban-rural.html
+    evidence_class: reported
+    schema_verified: false
+    column_map: {}
+    notes: "ACS 5-year estimates are multi-year; record vintage. Use 2020 Census urban/rural consistently."

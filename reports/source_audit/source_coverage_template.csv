@@ -1,0 +1,11 @@
+source_key,source_release,retrieved_at_utc,file_name,size_bytes,sha256,observed_min_timestamp,observed_max_timestamp,geographic_coverage,n_rows,missingness_summary,validation_result,access_type,license_terms_checked,verified_by,verification_date,status
+afdc_current,,,,,,,,,,,,,,,,TEMPLATE_NOT_FILLED
+afdc_history,,,,,,,,,,,,,,,,TEMPLATE_NOT_FILLED
+evwatts,,,,,,,,,,,,,,,,TEMPLATE_NOT_FILLED
+acn,,,,,,,,,,,,,,,,TEMPLATE_NOT_FILLED
+npmrds,,,,,,,,,,,,,,,,TEMPLATE_NOT_FILLED
+noaa_isd,,,,,,,,,,,,,,,,TEMPLATE_NOT_FILLED
+eagle_i,,,,,,,,,,,,,,,,TEMPLATE_NOT_FILLED
+eia861,,,,,,,,,,,,,,,,TEMPLATE_NOT_FILLED
+hpms,,,,,,,,,,,,,,,,TEMPLATE_NOT_FILLED
+census,,,,,,,,,,,,,,,,TEMPLATE_NOT_FILLED

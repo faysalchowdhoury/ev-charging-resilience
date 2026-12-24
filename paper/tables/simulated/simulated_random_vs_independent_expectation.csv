@@ -1,0 +1,6 @@
+redundancy_bin,population_weight,observed_share_losing_all,expected_if_independent_p_pow_k,evidence_class,is_synthetic_fixture,note
+1,53250435,0.10703339794313417,0.1,simulated,False,design check: random removal vs analytic p^k
+2-4,151487725,0.004972449087871641,0.004124995662189793,simulated,False,design check: random removal vs analytic p^k
+5-9,175982875,0.0,2.840292567529654e-06,simulated,False,design check: random removal vs analytic p^k
+10-19,247507425,0.0,1.511824951640837e-11,simulated,False,design check: random removal vs analytic p^k
+20+,954397955,0.0,2.0176166464696375e-22,simulated,False,design check: random removal vs analytic p^k
