@@ -194,7 +194,7 @@ def main() -> int:
             F[f"{k_}_n_{c_}"] = int(cc[c_]["n_events"])
     (out / "tab_events.tex").write_text(wrap(
         "tab:events", "Simulated localized removals: share losing all reach across 300 events per radius, by draw of centers.", "lrrrrrrrr",
-        ["Radius", "Median", "P90", "Median, 2nd draw", "P90, 2nd draw", "P90, 100 events (5th--95th)", "P90, dense centers", "P90, intermediate", "P90, sparse"], rows,
+        ["Radius", "Median", "P90, main draw", "Median, 2nd draw", "P90, 2nd draw", "P90, 100 events (5th--95th)", "P90, dense centers", "P90, intermediate", "P90, sparse"], rows,
         note="SIMULATED counterfactual. Each event removes every eligible DC fast station within the radius of a randomly drawn station; the event is the unit of analysis. The first two columns are the main draw. The second draw uses new random centers. The range column resamples 100 of the 300 main events 500 times. The last three columns split the main draw by the density class of the tract nearest the center, with 202 dense, 67 intermediate and 31 sparse centers."),
         encoding="utf-8")
     bs = pd.read_csv(t / "supplementary_between_state_bootstrap.csv")
